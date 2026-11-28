@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { useAuth } from '@/components/AuthProvider';
 import { PageState } from '@/components/Ui';
 import { AdminPushSubscribe } from '@/components/AdminPushSubscribe';
+import { AdminPwaInstall } from '@/components/AdminPwaInstall';
 import { fetchPushStats, sendPushCampaign, type PushStats } from '@/lib/api';
 
 export default function MarketingPage() {
@@ -124,6 +125,13 @@ export default function MarketingPage() {
                 Ajoutez le compte de service Firebase sur Render pour activer l’envoi.
               </p>
             )}
+          </section>
+
+          <section className="admin-panel">
+            <div className="admin-panel__head">
+              <div><p className="admin-eyebrow">Application</p><h3>Installer MF Admin</h3></div>
+            </div>
+            <AdminPwaInstall />
           </section>
 
           <section className="admin-panel">

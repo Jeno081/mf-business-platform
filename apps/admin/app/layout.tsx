@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { AuthProvider } from '@/components/AuthProvider';
+import { AdminPwaRegister } from '@/components/AdminPwaRegister';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       </head>
       <body>
         <AuthProvider>{children}</AuthProvider>
+        <AdminPwaRegister />
       </body>
     </html>
   );

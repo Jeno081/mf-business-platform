@@ -264,3 +264,42 @@ la commande ou le suivi.
 
 Sans cette étape, les alertes chat/commandes n’ont aucun appareil `ADMIN`
 destinataire.
+
+
+## Application admin installable (PWA)
+
+L’admin est désormais une PWA complète :
+
+- manifest `/manifest.webmanifest` (nom, icônes 192/512, mode standalone) ;
+- Service Worker `/sw.js` avec cache et Firebase Messaging ;
+- enregistrement automatique au chargement ;
+- bouton d’installation Android via `beforeinstallprompt` ;
+- instructions iOS dans Marketing.
+
+### iPhone — installation
+
+1. Ouvrir `https://admin-mf-business.vercel.app` dans **Safari**.
+2. Bouton **Partager**.
+3. **Sur l’écran d’accueil**.
+4. Ouvrir l’icône **MF Admin**.
+5. Se connecter avec la 2FA.
+
+`window.Notification` n’existe pas dans un onglet Safari classique. C’est normal :
+l’alerte ne peut être activée que dans l’icône installée.
+
+### Android — installation
+
+1. Ouvrir l’admin dans Chrome.
+2. Menu **⋮** → **Installer l’application** / **Ajouter à l’écran d’accueil**.
+3. Ouvrir **MF Admin**.
+4. Marketing → **Activer les alertes**.
+
+### Vérification
+
+Admin → Marketing :
+
+- **clients abonnés** : au moins 1 ;
+- **alertes admin** : doit afficher **1** après activation.
+
+Si la carte affiche **Réactiver** ou une erreur `Notification`, c’est que l’admin
+est encore ouvert dans Safari/Chrome onglet et non dans l’icône installée.

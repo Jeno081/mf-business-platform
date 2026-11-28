@@ -9,21 +9,39 @@ import {
   adminFirebaseConfigured,
 } from '@/lib/firebase-config';
 
-type Status = 'idle' | 'loading' | 'enabled' | 'denied' | 'error';
+type Status = 'idle' | 'loading' | 'enabled' | 'denied' | 'error' | 'ios-install';
+
+function isIos(): boolean {
+  return /iphone|ipad|ipod/i.test(navigator.userAgent);
+}
+
+function isStandalone(): boolean {
+  return (
+    window.matchMedia('(display-mode: standalone)').matches ||
+    Boolean((window.navigator as Navigator & { standalone?: boolean }).standalone)
+  );
+}
 
 export function AdminPushSubscribe() {
   const { token } = useAuth();
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState('');
+  const [mounted, setMounted] = useState(false);
   const bound = useRef(false);
+  const supported = mounted && typeof window !== 'undefined' && 'Notification' in window;
 
   async function subscribe(): Promise<void> {
-    if (!token) return;
-    const registration = await navigator.serviceWorker.register('/firebase-messaging-sw.js', {
+    if (!token) throw new Error('Session admin requise.');
+    if (typeof Notification === 'undefined') {
+      throw new Error('Les notifications nécessitent l’application installée sur l’écran d’accueil.');
+    }
+
+    const registration = await navigator.serviceWorker.register('/sw.js', {
       scope: '/',
       updateViaCache: 'none',
     });
     await navigator.serviceWorker.ready;
+
     const { getApps, initializeApp } = await import('firebase/app');
     const { getMessaging, getToken, onMessage } = await import('firebase/messaging');
     const app =
@@ -44,7 +62,7 @@ export function AdminPushSubscribe() {
       },
       body: JSON.stringify({ token: fcmToken, platform: 'admin' }),
     });
-    if (!response.ok) throw new Error('Impossible d’enregistrer ce téléphone.');
+    if (!response.ok) throw new Error('Impossible d’enregistrer ce téléphone comme admin.');
 
     if (!bound.current) {
       onMessage(messaging, (message) => {
@@ -52,7 +70,7 @@ export function AdminPushSubscribe() {
           const data = (message.data ?? {}) as { url?: string };
           new Notification(message.notification.title ?? 'MF Business Admin', {
             body: message.notification.body ?? '',
-            icon: '/favicon.png',
+            icon: '/icons/icon-192.png',
             data: { url: data.url ?? '/' },
           }).onclick = () => window.open(data.url ?? '/', '_blank');
         }
@@ -65,9 +83,11 @@ export function AdminPushSubscribe() {
   }
 
   useEffect(() => {
-    if (!adminFirebaseConfigured || typeof window === 'undefined' || !('Notification' in window)) {
-      return;
-    }
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!mounted || !adminFirebaseConfigured || !supported) return;
     if (Notification.permission === 'denied') {
       setStatus('denied');
       return;
@@ -83,17 +103,39 @@ export function AdminPushSubscribe() {
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [mounted]);
+
+  if (!mounted) return null;
 
   if (!adminFirebaseConfigured) {
     return (
       <p className="admin-muted">
-        Ajoutez les variables Firebase publiques au projet admin Vercel pour recevoir les alertes sur ce téléphone.
+        Ajoutez les 7 variables Firebase au projet admin Vercel, puis redéployez.
       </p>
     );
   }
 
+  if (!supported) {
+    return (
+      <div className="admin-push-alerts">
+        <p className="admin-muted">
+          Les notifications admin nécessitent l’application installée. Sur iPhone :
+          Partager → Sur l’écran d’accueil, puis ouvrez l’icône MF Admin.
+        </p>
+      </div>
+    );
+  }
+
   async function enable(): Promise<void> {
+    if (!supported) {
+      setStatus('ios-install');
+      return;
+    }
+    if (isIos() && !isStandalone()) {
+      setStatus('ios-install');
+      return;
+    }
+
     setStatus('loading');
     setError('');
     try {
@@ -117,7 +159,7 @@ export function AdminPushSubscribe() {
       <div>
         <strong>Alertes sur ce téléphone</strong>
         <p className="admin-muted">
-          Nouveaux messages du chat et nouvelles commandes, même admin fermé.
+          Nouveaux messages chat et nouvelles commandes, même admin fermé.
         </p>
       </div>
       <button
@@ -139,7 +181,15 @@ export function AdminPushSubscribe() {
           Rafraîchir l’abonnement
         </button>
       )}
-      {status === 'denied' && <p className="admin-alert admin-alert--danger">Notifications bloquées dans le navigateur.</p>}
+      {status === 'ios-install' && (
+        <p className="admin-muted">
+          Sur iPhone : installez MF Admin depuis Safari (Partager → Sur l’écran d’accueil),
+          ouvrez l’icône installée, puis activez les alertes ici.
+        </p>
+      )}
+      {status === 'denied' && (
+        <p className="admin-alert admin-alert--danger">Notifications bloquées dans le navigateur.</p>
+      )}
       {error && <p className="admin-alert admin-alert--danger">{error}</p>}
     </div>
   );

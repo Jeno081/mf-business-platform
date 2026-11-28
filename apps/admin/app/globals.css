@@ -2610,3 +2610,7 @@ body.admin-modal-open {
   color: var(--muted);
   font-size: 0.58rem;
 }
+
+.admin-install .admin-btn {
+  width: 100%;
+}
