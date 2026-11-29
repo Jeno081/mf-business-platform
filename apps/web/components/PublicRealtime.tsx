@@ -17,7 +17,11 @@ export function PublicRealtime() {
       reconnectionDelayMax: 8000,
     });
 
-    const refresh = () => router.refresh();
+    const refresh = () => {
+      const path = window.location.pathname;
+      if (path.startsWith('/checkout') || path.startsWith('/panier')) return;
+      router.refresh();
+    };
     socket.on('catalog:updated', refresh);
 
     return () => {
