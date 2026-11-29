@@ -84,3 +84,31 @@ Le token push du client est envoyé au checkout depuis `localStorage`
 - `apps/web/app/suivi/[token]/page.tsx`
 - `apps/web/app/checkout/page.tsx`
 - `apps/admin/app/(dashboard)/commandes/[id]/page.tsx`
+
+
+## Historique client
+
+- Nouvelle page /mes-commandes, accessible depuis la bottom nav.
+- Les tokens de suivi sont conservés dans localStorage (mf_order_tokens).
+- Le checkout mémorise automatiquement chaque nouvelle commande.
+- Un formulaire permet de retrouver les commandes par numéro de téléphone.
+- API : POST /api/v1/orders/lookup (rate limit).
+
+## Facture intégrée
+
+La facture n’est plus ouverte dans un nouvel onglet :
+
+- bouton **Voir la facture PDF** ;
+- modale plein écran dans l’application ;
+- visualisation PDF via blob local ;
+- bouton **Télécharger** dans la modale ;
+- même comportement côté admin.
+
+## Génération PDF
+
+La facture est désormais générée **entièrement en mémoire** avant l’envoi HTTP :
+
+- plus de headers partiels si PDFKit échoue ;
+- erreur propre au lieu de INTERNAL_ERROR ;
+- Content-Length exact ;
+- logo et mise en page conservés.

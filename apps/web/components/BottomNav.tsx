@@ -3,12 +3,13 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCart } from './CartProvider';
-import { CartIcon, GridIcon, HomeIcon, PhoneIcon } from './Icons';
+import { CartIcon, GridIcon, HomeIcon, PhoneIcon, ReceiptIcon } from './Icons';
 
 const ITEMS = [
   { href: '/', label: 'Accueil', icon: HomeIcon },
   { href: '/catalogue', label: 'Boutique', icon: GridIcon },
   { href: '/panier', label: 'Panier', icon: CartIcon },
+  { href: '/mes-commandes', label: 'Commandes', icon: ReceiptIcon },
   { href: '/contact', label: 'Contact', icon: PhoneIcon },
 ] as const;
 
@@ -20,6 +21,7 @@ export function BottomNav() {
     if (href === '/') return pathname === '/';
     if (href === '/catalogue') return pathname.startsWith('/catalogue') || pathname.startsWith('/produit');
     if (href === '/panier') return pathname.startsWith('/panier') || pathname.startsWith('/checkout');
+    if (href === '/mes-commandes') return pathname.startsWith('/mes-commandes') || pathname.startsWith('/suivi');
     return pathname.startsWith(href);
   }
 

@@ -66,7 +66,7 @@ function addressLines(order: {
   ].filter(Boolean);
 }
 
-export async function streamInvoice(orderId: string, res: Response, download = false) {
+export async function renderInvoicePdf(orderId: string): Promise<Buffer> {
   const order = await prisma.order.findUnique({
     where: { id: orderId },
     include: {
@@ -77,14 +77,13 @@ export async function streamInvoice(orderId: string, res: Response, download = f
   if (!order) throw new Error('Commande introuvable.');
 
   const invoiceNumber = `FAC-${order.orderNumber}`;
-  const filename = `${invoiceNumber}.pdf`;
-  res.setHeader('Content-Type', 'application/pdf');
-  res.setHeader(
-    'Content-Disposition',
-    `${download ? 'attachment' : 'inline'}; filename="${filename}"`,
-  );
   const doc = new PDFDocument({ size: 'A4', margin: 50, info: { Title: invoiceNumber } });
-  doc.pipe(res);
+  const chunks: Buffer[] = [];
+  const completed = new Promise<Buffer>((resolve, reject) => {
+    doc.on('data', (chunk: Buffer) => chunks.push(Buffer.from(chunk)));
+    doc.on('end', () => resolve(Buffer.concat(chunks)));
+    doc.on('error', reject);
+  });
 
   const logo = logoPath();
   if (logo) {
@@ -228,4 +227,18 @@ export async function streamInvoice(orderId: string, res: Response, download = f
     );
 
   doc.end();
+  return completed;
+}
+
+export async function streamInvoice(orderId: string, res: Response, download = false) {
+  const buffer = await renderInvoicePdf(orderId);
+  const order = await prisma.order.findUnique({ where: { id: orderId }, select: { orderNumber: true } });
+  const filename = `FAC-${order?.orderNumber ?? 'MF'}.pdf`;
+  res.setHeader('Content-Type', 'application/pdf');
+  res.setHeader(
+    'Content-Disposition',
+    `${download ? 'attachment' : 'inline'}; filename="${filename}"`,
+  );
+  res.setHeader('Content-Length', String(buffer.length));
+  res.end(buffer);
 }

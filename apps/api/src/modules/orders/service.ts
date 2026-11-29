@@ -538,3 +538,24 @@ export async function markOrderPaid(
 
   return publicOrder(await findDetail(order.id));
 }
+
+
+function normalizedPhone(value: string): string {
+  return value.replace(/\D/g, '');
+}
+
+export async function lookupOrdersByPhone(phone: string) {
+  const normalized = normalizedPhone(phone);
+  if (normalized.length < 8) return [];
+  const tail = normalized.slice(-9);
+  const candidates = await prisma.order.findMany({
+    where: { customerPhone: { contains: tail } },
+    include: orderDetailInclude,
+    orderBy: { createdAt: 'desc' },
+    take: 50,
+  });
+  return candidates
+    .filter((order) => normalizedPhone(order.customerPhone) === normalized)
+    .slice(0, 20)
+    .map((order) => publicOrder(order));
+}

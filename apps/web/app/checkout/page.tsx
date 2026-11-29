@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRef, useState } from 'react';
 import { createOrder, formatPrice, imageUrl, type OrderResponse } from '@/lib/api';
+import { rememberOrderToken } from '@/lib/orders';
 import { useCart } from '@/components/CartProvider';
 import { deliveryFee } from '@/lib/cart';
 import { WhatsappIcon } from '@/components/Icons';
@@ -151,6 +152,7 @@ export default function CheckoutPage() {
 
       const url = `https://wa.me/243811860632?text=${encodeURIComponent(message)}`;
       setOrder(created);
+      rememberOrderToken(created.trackingToken);
       setWhatsappUrl(url);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (error) {

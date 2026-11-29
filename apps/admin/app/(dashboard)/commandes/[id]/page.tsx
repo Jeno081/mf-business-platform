@@ -5,11 +5,11 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { useAuth } from '@/components/AuthProvider';
 import { AdminLoading, PageState, StatusBadge } from '@/components/Ui';
+import { AdminInvoiceViewer } from '@/components/AdminInvoiceViewer';
 import {
   ALLOWED_TRANSITIONS,
   STATUS_LABELS,
   fetchOrder,
-  fetchOrderInvoice,
   formatDate,
   formatPrice,
   markOrderPaid,
@@ -28,7 +28,7 @@ export default function OrderDetailPage() {
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
-  const [invoiceBusy, setInvoiceBusy] = useState(false);
+  const [invoiceOpen, setInvoiceOpen] = useState(false);
 
   useEffect(() => {
     if (!token || !params.id) return;
@@ -87,24 +87,8 @@ export default function OrderDetailPage() {
     }
   }
 
-  async function openInvoice() {
-    if (!order || !token) return;
-    setInvoiceBusy(true);
-    setError('');
-    try {
-      const blob = await fetchOrderInvoice(token, order.id);
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.target = '_blank';
-      link.rel = 'noopener';
-      link.click();
-      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Facture indisponible.');
-    } finally {
-      setInvoiceBusy(false);
-    }
+  function openInvoice() {
+    setInvoiceOpen(true);
   }
 
   if (loading) return <AdminLoading rows={6} />;
@@ -133,9 +117,8 @@ export default function OrderDetailPage() {
             className="admin-btn admin-btn--ghost"
             type="button"
             onClick={() => void openInvoice()}
-            disabled={invoiceBusy}
           >
-            {invoiceBusy ? 'Préparation…' : 'Facture PDF'}
+            Facture PDF
           </button>
         </div>
       </section>
@@ -279,6 +262,13 @@ export default function OrderDetailPage() {
           </section>
         </aside>
       </div>
+      <AdminInvoiceViewer
+        open={invoiceOpen}
+        orderId={order.id}
+        orderNumber={order.orderNumber}
+        token={token}
+        onClose={() => setInvoiceOpen(false)}
+      />
     </div>
   );
 }

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { InvoiceViewer } from '@/components/InvoiceViewer';
 import {
   fetchTrackedOrder,
   formatPrice,
@@ -43,6 +44,7 @@ export default function OrderTrackingPage() {
   const [order, setOrder] = useState<OrderResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [invoiceOpen, setInvoiceOpen] = useState(false);
 
   function load() {
     if (!params.token) return;
@@ -163,22 +165,13 @@ export default function OrderTrackingPage() {
               {invoiceAvailable ? (
                 <>
                   <p>Votre facture officielle est disponible au format PDF.</p>
-                  <a
+                  <button
                     className="btn btn--dark"
-                    href={trackingInvoiceUrl(params.token)}
-                    target="_blank"
-                    rel="noopener"
+                    type="button"
+                    onClick={() => setInvoiceOpen(true)}
                   >
                     Voir la facture PDF
-                  </a>
-                  <a
-                    className="tracking-download"
-                    href={trackingInvoiceUrl(params.token, true)}
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    Télécharger
-                  </a>
+                  </button>
                 </>
               ) : (
                 <p>La facture sera disponible dès que la commande sera validée par la maison.</p>
@@ -191,6 +184,12 @@ export default function OrderTrackingPage() {
           </aside>
         </div>
       </div>
+      <InvoiceViewer
+        open={invoiceOpen}
+        src={trackingInvoiceUrl(params.token)}
+        filename={`FAC-${order.orderNumber}.pdf`}
+        onClose={() => setInvoiceOpen(false)}
+      />
     </main>
   );
 }

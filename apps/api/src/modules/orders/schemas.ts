@@ -37,6 +37,12 @@ export const orderNumberSchema = z.object({
   orderNumber: z.string().min(3).max(40),
 });
 
+export const lookupOrdersSchema = z
+  .object({
+    phone: phoneSchema,
+  })
+  .strict();
+
 export const adminOrderListQuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
   perPage: z.coerce.number().int().min(1).max(100).default(20),

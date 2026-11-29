@@ -2,8 +2,8 @@ import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 import { asyncHandler } from '../../lib/async-handler';
 import { z } from 'zod';
-import { createOrderSchema } from './schemas';
-import { createOrder, getTrackingOrder } from './service';
+import { createOrderSchema, lookupOrdersSchema } from './schemas';
+import { createOrder, getTrackingOrder, lookupOrdersByPhone } from './service';
 import { verifyOrderToken } from '../../lib/order-token';
 import { streamInvoice } from '../../lib/invoice';
 
@@ -23,6 +23,15 @@ const orderLimiter = rateLimit({
 const trackingParamSchema = z.object({ token: z.string().min(20).max(2000) });
 
 export const ordersRouter = Router();
+
+ordersRouter.post(
+  '/lookup',
+  orderLimiter,
+  asyncHandler(async (req, res) => {
+    const input = lookupOrdersSchema.parse(req.body);
+    res.json({ data: await lookupOrdersByPhone(input.phone) });
+  }),
+);
 
 ordersRouter.post(
   '/',

@@ -2740,3 +2740,101 @@ textarea,
     margin-top: 2px;
   }
 }
+
+/* Visualiseur facture ---------------------------------------------------- */
+.invoice-is-open {
+  overflow: hidden;
+}
+
+.invoice-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.invoice-modal__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex: none;
+  padding: 12px 18px;
+  padding-top: calc(12px + env(safe-area-inset-top));
+  border-bottom: 1px solid rgba(243, 239, 230, 0.16);
+}
+
+.invoice-modal__bar .admin-eyebrow {
+  display: block;
+  margin-bottom: 3px;
+  color: rgba(243, 239, 230, 0.48);
+}
+
+.invoice-modal__bar strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 400;
+}
+
+.invoice-modal__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.invoice-modal__actions .admin-btn {
+  border-color: rgba(243, 239, 230, 0.25);
+}
+
+.invoice-modal__body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+}
+
+.invoice-modal__body > p {
+  padding: 20px;
+  color: rgba(243, 239, 230, 0.7);
+  font-size: 0.75rem;
+}
+
+.invoice-modal__body iframe {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.invoice-modal__hint {
+  flex: none;
+  padding: 8px 4px 0 !important;
+  color: rgba(243, 239, 230, 0.45) !important;
+  font-size: 0.55rem !important;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .invoice-modal__bar {
+    padding: 10px 12px;
+    padding-top: calc(10px + env(safe-area-inset-top));
+  }
+
+  .invoice-modal__body {
+    padding: 4px;
+    padding-bottom: calc(4px + env(safe-area-inset-bottom));
+  }
+
+  .invoice-modal__actions .admin-btn {
+    padding: 7px 10px;
+    font-size: 0.55rem;
+  }
+}
