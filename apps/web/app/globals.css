@@ -3964,16 +3964,15 @@ select {
     right: 0;
     bottom: 0;
     left: 0;
-    z-index: 45;
+    z-index: 48;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     align-items: start;
     height: calc(66px + env(safe-area-inset-bottom));
     padding: 7px 8px env(safe-area-inset-bottom);
     border-top: 1px solid var(--line);
-    background: color-mix(in srgb, var(--surface) 96%, transparent);
-    box-shadow: 0 -12px 30px -24px rgba(17, 17, 17, 0.35);
-    backdrop-filter: blur(16px);
+    background: var(--surface);
+    box-shadow: 0 -10px 28px -22px rgba(17, 17, 17, 0.32);
   }
 
   .bottom-nav a {
@@ -5471,4 +5470,26 @@ body.chat-is-open {
   margin-top: 14px;
   color: var(--muted);
   font-size: 0.65rem;
+}
+
+/* Mobile ergonomics ------------------------------------------------------ */
+button,
+a,
+input,
+select,
+textarea,
+[role='button'] {
+  touch-action: manipulation;
+}
+
+@media (max-width: 960px) {
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  main {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important;
+  }
 }

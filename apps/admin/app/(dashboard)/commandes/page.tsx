@@ -126,24 +126,24 @@ export default function OrdersPage() {
               <tbody>
                 {orders.map((order) => (
                   <tr key={order.id}>
-                    <td>
+                    <td data-label="Commande">
                       <Link className="admin-order-link" href={`/commandes/${order.id}`}>
                         {order.orderNumber}
                       </Link>
                       <small>{formatDate(order.createdAt)}</small>
                     </td>
-                    <td>
+                    <td data-label="Client">
                       <strong>{order.customerName}</strong>
                       <small>{order.customerPhone}</small>
                     </td>
-                    <td>
+                    <td data-label="Articles">
                       <span className="admin-count">{order.itemsCount}</span>
                       <small>{order.itemsPreview.slice(0, 2).join(' · ')}</small>
                     </td>
-                    <td><StatusBadge status={order.paymentStatus} kind="payment" /></td>
-                    <td><StatusBadge status={order.status} /></td>
-                    <td className="admin-table__num">{formatPrice(order.total)}</td>
-                    <td className="admin-table__action">
+                    <td data-label="Paiement"><StatusBadge status={order.paymentStatus} kind="payment" /></td>
+                    <td data-label="Statut"><StatusBadge status={order.status} /></td>
+                    <td className="admin-table__num" data-label="Total">{formatPrice(order.total)}</td>
+                    <td className="admin-table__action" data-label="">
                       <Link className="admin-link-arrow" href={`/commandes/${order.id}`}>Ouvrir →</Link>
                     </td>
                   </tr>

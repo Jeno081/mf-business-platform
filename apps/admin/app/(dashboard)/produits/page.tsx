@@ -129,7 +129,7 @@ export default function ProductsPage() {
                   const image = imageUrl(product.image);
                   return (
                     <tr key={product.id}>
-                      <td>
+                      <td data-label="Produit">
                         <div className="admin-product-cell">
                           {image ? (
                             // eslint-disable-next-line @next/next/no-img-element
@@ -143,19 +143,19 @@ export default function ProductsPage() {
                           </span>
                         </div>
                       </td>
-                      <td>{product.category.name}</td>
-                      <td className="admin-table__num">{formatPrice(product.price)}</td>
-                      <td className="admin-table__num">
+                      <td data-label="Catégorie">{product.category.name}</td>
+                      <td className="admin-table__num" data-label="Prix">{formatPrice(product.price)}</td>
+                      <td className="admin-table__num" data-label="Stock">
                         <span className={product.stock === 0 ? 'admin-stock admin-stock--out' : product.stock <= 5 ? 'admin-stock admin-stock--low' : 'admin-stock'}>
                           {product.stock}
                         </span>
                       </td>
-                      <td>
+                      <td data-label="Statut">
                         <span className={`product-status product-status--${product.status.toLowerCase()}`}>
                           {PRODUCT_STATUS[product.status] ?? product.status}
                         </span>
                       </td>
-                      <td className="admin-table__action">
+                      <td className="admin-table__action" data-label="">
                         <Link className="admin-link-arrow" href={`/produits/${product.id}`}>Modifier →</Link>
                       </td>
                     </tr>

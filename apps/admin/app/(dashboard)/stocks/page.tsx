@@ -88,7 +88,7 @@ export default function StocksPage() {
 
       <section className="admin-panel">
         <div className="admin-table-wrap">
-          <table className="admin-table">
+          <table className="admin-table admin-table--stocks">
             <thead>
               <tr><th>Produit</th><th>Variante</th><th className="admin-table__num">Stock</th><th>État</th><th /></tr>
             </thead>
@@ -97,7 +97,7 @@ export default function StocksPage() {
                 const image = imageUrl(line.product.image);
                 return (
                   <tr key={line.variantId}>
-                    <td>
+                    <td data-label="Produit">
                       <div className="admin-product-cell">
                         {image ? (
                           // eslint-disable-next-line @next/next/no-img-element
@@ -108,14 +108,14 @@ export default function StocksPage() {
                         <span><strong>{line.product.name}</strong><small>{line.product.brand.name}</small></span>
                       </div>
                     </td>
-                    <td>{line.label}</td>
-                    <td className="admin-table__num"><strong>{line.stock}</strong></td>
-                    <td>
+                    <td data-label="Variante">{line.label}</td>
+                    <td className="admin-table__num" data-label="Stock"><strong>{line.stock}</strong></td>
+                    <td data-label="État">
                       <span className={line.stock === 0 ? 'admin-stock admin-stock--out' : line.stock <= 5 ? 'admin-stock admin-stock--low' : 'admin-stock'}>
                         {line.stock === 0 ? 'Rupture' : line.stock <= 5 ? 'Stock faible' : 'Disponible'}
                       </span>
                     </td>
-                    <td className="admin-table__action">
+                    <td className="admin-table__action" data-label="">
                       <Link className="admin-link-arrow" href={`/produits/${line.product.id}`}>Ajuster →</Link>
                     </td>
                   </tr>

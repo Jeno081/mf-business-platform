@@ -2614,3 +2614,129 @@ body.admin-modal-open {
 .admin-install .admin-btn {
   width: 100%;
 }
+
+/* Mobile ergonomics ------------------------------------------------------ */
+button,
+a,
+input,
+select,
+textarea,
+[role='button'] {
+  touch-action: manipulation;
+}
+
+@media (max-width: 760px) {
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  .admin-table-wrap {
+    overflow: visible;
+  }
+
+  .admin-table--products,
+  .admin-table--stocks,
+  .admin-table--orders {
+    display: block;
+  }
+
+  .admin-table--products thead,
+  .admin-table--stocks thead,
+  .admin-table--orders thead {
+    display: none;
+  }
+
+  .admin-table--products tbody,
+  .admin-table--stocks tbody,
+  .admin-table--orders tbody {
+    display: grid;
+    gap: 12px;
+  }
+
+  .admin-table--products tr,
+  .admin-table--stocks tr,
+  .admin-table--orders tr {
+    display: block;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--paper);
+  }
+
+  .admin-table--products td,
+  .admin-table--stocks td,
+  .admin-table--orders td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    width: auto;
+    padding: 6px 0;
+    border: 0;
+    text-align: right;
+  }
+
+  .admin-table--products td::before,
+  .admin-table--stocks td::before,
+  .admin-table--orders td::before {
+    flex: none;
+    color: var(--muted-2);
+    content: attr(data-label);
+    font-size: 0.52rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  .admin-table--products td[data-label='']::before,
+  .admin-table--stocks td[data-label='']::before,
+  .admin-table--orders td[data-label='']::before {
+    display: none;
+  }
+
+  .admin-table--products td:first-child,
+  .admin-table--stocks td:first-child,
+  .admin-table--orders td:first-child {
+    display: block;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+
+  .admin-table--products td:first-child::before,
+  .admin-table--stocks td:first-child::before,
+  .admin-table--orders td:first-child::before {
+    display: none;
+  }
+
+  .admin-table--products td.admin-table__action,
+  .admin-table--stocks td.admin-table__action,
+  .admin-table--orders td.admin-table__action {
+    display: block;
+    margin-top: 5px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+
+  .admin-table--products td.admin-table__action a,
+  .admin-table--stocks td.admin-table__action a,
+  .admin-table--orders td.admin-table__action a {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    text-align: center;
+  }
+
+  .admin-table--products td small,
+  .admin-table--stocks td small,
+  .admin-table--orders td small {
+    display: block;
+    margin-top: 2px;
+  }
+}

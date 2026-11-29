@@ -11,6 +11,17 @@ import {
 
 type Status = 'idle' | 'loading' | 'enabled' | 'denied' | 'error' | 'ios-install';
 
+function friendlyError(err: unknown): string {
+  const message = err instanceof Error ? err.message : 'Activation impossible.';
+  if (/API key not valid|API_KEY_INVALID|INVALID_ARGUMENT/i.test(message)) {
+    return 'Clé API Firebase invalide pour le projet admin. Recopiez la clé Web actuelle depuis Firebase Console, puis redéployez le projet admin Vercel.';
+  }
+  if (/Notification/i.test(message)) {
+    return 'Ouvrez MF Admin depuis l’icône installée sur l’écran d’accueil, puis réessayez.';
+  }
+  return message;
+}
+
 function isIos(): boolean {
   return /iphone|ipad|ipod/i.test(navigator.userAgent);
 }
@@ -98,7 +109,7 @@ export function AdminPushSubscribe() {
     ) {
       setStatus('loading');
       void subscribe().catch((err: unknown) => {
-        setError(err instanceof Error ? err.message : 'Alertes à réactiver.');
+        setError(friendlyError(err));
         setStatus('error');
       });
     }
@@ -149,7 +160,7 @@ export function AdminPushSubscribe() {
       }
       await subscribe();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Activation impossible.');
+      setError(friendlyError(err));
       setStatus('error');
     }
   }
