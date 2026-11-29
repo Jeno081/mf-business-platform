@@ -123,6 +123,19 @@ export function AdminChatProvider({ children }: { children: ReactNode }) {
       window.dispatchEvent(new CustomEvent('mf-admin-chat-read', { detail: payload }));
     });
 
+    chatSocket.on('order:created', (payload: unknown) => {
+      playSound();
+      window.dispatchEvent(new CustomEvent('mf-admin-order', { detail: payload }));
+    });
+
+    chatSocket.on('order:updated', (payload: unknown) => {
+      window.dispatchEvent(new CustomEvent('mf-admin-order', { detail: payload }));
+    });
+
+    chatSocket.on('catalog:updated', (payload: unknown) => {
+      window.dispatchEvent(new CustomEvent('mf-admin-catalog', { detail: payload }));
+    });
+
     setSocket(chatSocket);
 
     return () => {

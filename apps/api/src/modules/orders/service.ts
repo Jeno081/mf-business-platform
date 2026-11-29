@@ -7,6 +7,11 @@ import {
   notifyAdminNewOrder,
   notifyCustomerOrderStatus,
 } from '../push/service';
+import {
+  emitCatalogUpdated,
+  emitOrderCreated,
+  emitOrderUpdated,
+} from '../../lib/chat-realtime';
 import type {
   AdminOrderListQuery,
   CreateOrderInput,
@@ -303,6 +308,8 @@ export async function createOrder(input: CreateOrderInput) {
       );
 
       const result = publicOrder(order);
+      emitOrderCreated(result.id, result.orderNumber, result.total);
+      emitCatalogUpdated();
       void notifyAdminNewOrder(
         result.orderNumber,
         `${new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 }).format(result.total)} $`,
@@ -485,6 +492,11 @@ export async function updateOrderStatus(
     CANCELLED: 'Votre commande a été annulée.',
     REFUNDED: 'Votre commande a été remboursée.',
   };
+  emitOrderUpdated(order.id, {
+    status: input.status,
+    paymentStatus: updated.paymentStatus,
+  });
+  emitCatalogUpdated();
   const statusMessage = statusMessages[input.status];
   if (statusMessage) {
     void notifyCustomerOrderStatus(
@@ -527,6 +539,8 @@ export async function markOrderPaid(
     },
     { timeout: 60_000, maxWait: 10_000 },
   );
+
+  emitOrderUpdated(order.id, { status: order.status, paymentStatus: input.paid ? 'PAID' : 'PENDING' });
 
   await writeAuditLog({
     actorId,

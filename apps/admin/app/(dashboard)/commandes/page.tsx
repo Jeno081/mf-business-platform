@@ -23,6 +23,7 @@ export default function OrdersPage() {
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     if (!token) return;
@@ -52,7 +53,13 @@ export default function OrdersPage() {
     return () => {
       cancelled = true;
     };
-  }, [token, page, status, term]);
+  }, [token, page, status, term, reloadKey]);
+
+  useEffect(() => {
+    const reload = () => setReloadKey((key) => key + 1);
+    window.addEventListener('mf-admin-order', reload);
+    return () => window.removeEventListener('mf-admin-order', reload);
+  }, []);
 
   function submitSearch(event: FormEvent) {
     event.preventDefault();

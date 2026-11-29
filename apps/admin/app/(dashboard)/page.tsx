@@ -21,6 +21,7 @@ export default function DashboardPage() {
   const [productsTotal, setProductsTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -47,7 +48,17 @@ export default function DashboardPage() {
     return () => {
       cancelled = true;
     };
-  }, [api]);
+  }, [api, reloadKey]);
+
+  useEffect(() => {
+    const reload = () => setReloadKey((key) => key + 1);
+    window.addEventListener('mf-admin-order', reload);
+    window.addEventListener('mf-admin-catalog', reload);
+    return () => {
+      window.removeEventListener('mf-admin-order', reload);
+      window.removeEventListener('mf-admin-catalog', reload);
+    };
+  }, []);
 
   const stats = useMemo(() => {
     const pending = orders.filter((order) => order.status === 'PENDING').length;

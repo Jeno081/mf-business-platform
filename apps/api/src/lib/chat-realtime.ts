@@ -41,3 +41,35 @@ export function emitConversationUpdated(
     ...payload,
   });
 }
+
+
+export function emitCatalogUpdated(productId?: string): void {
+  if (!chatServer) return;
+  const payload = { productId: productId ?? null, at: new Date().toISOString() };
+  chatServer.to('catalog').emit('catalog:updated', payload);
+  chatServer.to('admin:inbox').emit('catalog:updated', payload);
+}
+
+export function emitOrderCreated(orderId: string, orderNumber: string, total: number): void {
+  if (!chatServer) return;
+  chatServer.to('admin:inbox').emit('order:created', {
+    orderId,
+    orderNumber,
+    total,
+    at: new Date().toISOString(),
+  });
+}
+
+export function emitOrderUpdated(
+  orderId: string,
+  payload: { status?: string; paymentStatus?: string; at?: string },
+): void {
+  if (!chatServer) return;
+  const event = {
+    ...payload,
+    orderId,
+    at: payload.at ?? new Date().toISOString(),
+  };
+  chatServer.to(`order:${orderId}`).emit('order:updated', event);
+  chatServer.to('admin:inbox').emit('order:updated', event);
+}

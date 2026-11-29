@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { io } from 'socket.io-client';
+import { API_URL } from '@/lib/api';
 import { InvoiceViewer } from '@/components/InvoiceViewer';
 import {
   fetchTrackedOrder,
@@ -46,9 +48,9 @@ export default function OrderTrackingPage() {
   const [error, setError] = useState('');
   const [invoiceOpen, setInvoiceOpen] = useState(false);
 
-  function load() {
+  function load(silent = false) {
     if (!params.token) return;
-    setLoading(true);
+    if (!silent) setLoading(true);
     setError('');
     fetchTrackedOrder(params.token)
       .then(setOrder)
@@ -60,6 +62,29 @@ export default function OrderTrackingPage() {
     load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params.token]);
+
+  useEffect(() => {
+    if (!order?.id || !params.token) return;
+    const socket = io(API_URL, {
+      auth: { role: 'public', orderToken: params.token },
+      transports: ['websocket', 'polling'],
+    });
+    const onUpdated = (payload: { orderId?: string; status?: string }) => {
+      if (payload.orderId !== order.id) return;
+      if (payload.status) {
+        setOrder((current) =>
+          current ? { ...current, status: payload.status as string } : current,
+        );
+      }
+      load(true);
+    };
+    socket.on('order:updated', onUpdated);
+    return () => {
+      socket.off('order:updated', onUpdated);
+      socket.disconnect();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [order?.id, params.token]);
 
   if (loading) {
     return (
@@ -178,7 +203,7 @@ export default function OrderTrackingPage() {
               )}
             </section>
 
-            <button className="btn btn--outline" type="button" onClick={load}>
+            <button className="btn btn--outline" type="button" onClick={() => load()}>
               Actualiser le statut
             </button>
           </aside>

@@ -151,8 +151,8 @@ interface SingleResponse<T> {
 
 async function request<T>(path: string): Promise<T> {
   const response = await fetch(`${API_URL}${path}`, {
-    next: { revalidate: 120 },
-  } as RequestInit);
+    cache: 'no-store',
+  });
 
   if (!response.ok) {
     throw new Error(`API ${response.status} sur ${path}`);

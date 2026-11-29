@@ -7,6 +7,7 @@ import { PageTransition } from '@/components/PageTransition';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { PwaRegister } from '@/components/PwaRegister';
+import { PublicRealtime } from '@/components/PublicRealtime';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           <Footer />
           <BottomNav />
           <ChatWidget />
+          <PublicRealtime />
         </CartProvider>
         <PwaRegister />
       </body>

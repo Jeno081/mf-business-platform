@@ -18,6 +18,7 @@ export default function StocksPage() {
   const [products, setProducts] = useState<AdminProduct[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [reloadKey, setReloadKey] = useState(0);
   const [filter, setFilter] = useState<'low' | 'all'>('low');
 
   useEffect(() => {
@@ -37,7 +38,17 @@ export default function StocksPage() {
     return () => {
       cancelled = true;
     };
-  }, [token]);
+  }, [token, reloadKey]);
+
+  useEffect(() => {
+    const reload = () => setReloadKey((key) => key + 1);
+    window.addEventListener('mf-admin-catalog', reload);
+    window.addEventListener('mf-admin-order', reload);
+    return () => {
+      window.removeEventListener('mf-admin-catalog', reload);
+      window.removeEventListener('mf-admin-order', reload);
+    };
+  }, []);
 
   const lines = useMemo<StockLine[]>(
     () =>

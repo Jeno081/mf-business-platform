@@ -8,6 +8,7 @@ import {
 } from '../images/service';
 import { attachImageSchema, imageParamsSchema, updateImageSchema } from '../images/schemas';
 import { requireAdmin, requireAuth } from '../../middlewares/auth';
+import { emitCatalogUpdated } from '../../lib/chat-realtime';
 import {
   adminProductListQuerySchema,
   createProductSchema,
@@ -88,6 +89,7 @@ adminCatalogRouter.post(
   asyncHandler(async (req, res) => {
     const input = createProductSchema.parse(req.body);
     const product = await createProduct(input, req.auth!.userId);
+    emitCatalogUpdated(product.id);
     res.status(201).json({ data: product });
   }),
 );
@@ -105,7 +107,9 @@ adminCatalogRouter.patch(
   asyncHandler(async (req, res) => {
     const { id } = productIdSchema.parse(req.params);
     const input = updateProductSchema.parse(req.body);
-    res.json({ data: await updateProduct(id, input, req.auth!.userId) });
+    const product = await updateProduct(id, input, req.auth!.userId);
+    emitCatalogUpdated(id);
+    res.json({ data: product });
   }),
 );
 
@@ -114,6 +118,7 @@ adminCatalogRouter.delete(
   asyncHandler(async (req, res) => {
     const { id } = productIdSchema.parse(req.params);
     await archiveProduct(id, req.auth!.userId);
+    emitCatalogUpdated(id);
     res.status(204).send();
   }),
 );
@@ -123,7 +128,9 @@ adminCatalogRouter.patch(
   asyncHandler(async (req, res) => {
     const { id } = productIdSchema.parse(req.params);
     const input = stockAdjustmentSchema.parse(req.body);
-    res.json({ data: await adjustStock(id, input, req.auth!.userId) });
+    const result = await adjustStock(id, input, req.auth!.userId);
+    emitCatalogUpdated(id);
+    res.json({ data: result });
   }),
 );
 
@@ -132,7 +139,9 @@ adminCatalogRouter.post(
   asyncHandler(async (req, res) => {
     const { id } = productIdSchema.parse(req.params);
     const input = attachImageSchema.parse(req.body);
-    res.status(201).json({ data: await attachProductImage(id, input) });
+    const result = await attachProductImage(id, input);
+    emitCatalogUpdated(id);
+    res.status(201).json({ data: result });
   }),
 );
 
@@ -141,7 +150,9 @@ adminCatalogRouter.patch(
   asyncHandler(async (req, res) => {
     const { id, imageId } = imageParamsSchema.parse(req.params);
     const input = updateImageSchema.parse(req.body);
-    res.json({ data: await updateProductImage(id, imageId, input) });
+    const result = await updateProductImage(id, imageId, input);
+    emitCatalogUpdated(id);
+    res.json({ data: result });
   }),
 );
 
@@ -149,7 +160,9 @@ adminCatalogRouter.post(
   '/products/:id/images/:imageId/primary',
   asyncHandler(async (req, res) => {
     const { id, imageId } = imageParamsSchema.parse(req.params);
-    res.json({ data: await setPrimaryProductImage(id, imageId) });
+    const result = await setPrimaryProductImage(id, imageId);
+    emitCatalogUpdated(id);
+    res.json({ data: result });
   }),
 );
 
@@ -157,6 +170,8 @@ adminCatalogRouter.delete(
   '/products/:id/images/:imageId',
   asyncHandler(async (req, res) => {
     const { id, imageId } = imageParamsSchema.parse(req.params);
-    res.json({ data: await deleteProductImageFromProduct(id, imageId) });
+    const result = await deleteProductImageFromProduct(id, imageId);
+    emitCatalogUpdated(id);
+    res.json({ data: result });
   }),
 );

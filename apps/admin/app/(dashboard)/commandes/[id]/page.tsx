@@ -29,6 +29,7 @@ export default function OrderDetailPage() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [invoiceOpen, setInvoiceOpen] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     if (!token || !params.id) return;
@@ -51,13 +52,23 @@ export default function OrderDetailPage() {
     return () => {
       cancelled = true;
     };
-  }, [token, params.id]);
+  }, [token, params.id, reloadKey]);
+
+  useEffect(() => {
+    const reload = () => setReloadKey((key) => key + 1);
+    window.addEventListener('mf-admin-order', reload);
+    return () => window.removeEventListener('mf-admin-order', reload);
+  }, []);
 
   async function changeStatus() {
     if (!order || !token) return;
+    const previous = order;
     setBusy(true);
     setMessage('');
     setError('');
+    setOrder((current) =>
+      current ? { ...current, status: status as typeof current.status } : current,
+    );
     try {
       const result = await updateOrderStatus(token, order.id, status, note || undefined);
       setOrder(result.data);
@@ -65,6 +76,8 @@ export default function OrderDetailPage() {
       setNote('');
       setMessage('Statut mis à jour.');
     } catch (err) {
+      setOrder(previous);
+      setStatus(previous.status);
       setError(err instanceof Error ? err.message : 'Mise à jour impossible.');
     } finally {
       setBusy(false);

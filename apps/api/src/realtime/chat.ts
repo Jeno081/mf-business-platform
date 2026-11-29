@@ -4,6 +4,7 @@ import { prisma } from '@mf/database';
 import { env } from '../config/env';
 import { verifyAccessToken } from '../lib/tokens';
 import { verifyGuestToken } from '../lib/chat-tokens';
+import { verifyOrderToken } from '../lib/order-token';
 import { conversationRoom, emitChatMessage, setChatServer } from '../lib/chat-realtime';
 import { isAdminRole } from '../types/auth';
 import {
@@ -17,11 +18,12 @@ import {
 import { chatMessageSchema } from '../modules/chat/schemas';
 
 interface ChatSocketData {
-  role: 'customer' | 'admin';
+  role: 'customer' | 'admin' | 'public';
   guestId?: string;
   adminId?: string;
   adminEmail?: string;
   conversationId?: string;
+  orderId?: string;
   messageTimes: number[];
 }
 
@@ -74,6 +76,7 @@ export function initChatRealtime(httpServer: HttpServer): Server {
         role?: string;
         guestToken?: string;
         token?: string;
+        orderToken?: string;
       };
 
       if (auth.role === 'admin') {
@@ -89,6 +92,19 @@ export function initChatRealtime(httpServer: HttpServer): Server {
         socket.data.role = 'admin';
         socket.data.adminId = user.id;
         socket.data.adminEmail = user.email;
+        next();
+        return;
+      }
+
+      if (auth.role === 'public') {
+        socket.data.role = 'public';
+        socket.join('catalog');
+        if (auth.orderToken) {
+          const orderId = verifyOrderToken(auth.orderToken);
+          socket.data.orderId = orderId;
+          socket.join(`order:${orderId}`);
+        }
+        socket.emit('public:ready');
         next();
         return;
       }
@@ -112,6 +128,11 @@ export function initChatRealtime(httpServer: HttpServer): Server {
 
   io.on('connection', (socket) => {
     socket.data.messageTimes = [];
+
+    if (socket.data.role === 'public') {
+      // déjà rejoint dans le middleware public
+      return;
+    }
 
     if (socket.data.role === 'admin') {
       socket.join('admin:inbox');

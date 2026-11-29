@@ -204,14 +204,30 @@ export function ChatWidget() {
     const text = draft.trim();
     if (!text || !session || !token || sending) return;
     setSending(true);
+    const optimisticId = `temp-${Date.now()}`;
+    const optimistic: ChatMessage = {
+      id: optimisticId,
+      conversationId: session.id,
+      senderId: null,
+      senderType: 'CUSTOMER',
+      body: text,
+      readAt: null,
+      createdAt: new Date().toISOString(),
+    };
+    setMessages((current) => mergeMessage(current, optimistic));
     setDraft('');
+    scrollToBottom();
     if (typingTimer.current) window.clearTimeout(typingTimer.current);
     socketRef.current?.emit('typing', { conversationId: session.id, typing: false });
     try {
       const message = await sendChatMessage(token, session.id, text);
-      setMessages((current) => mergeMessage(current, message));
+      setMessages((current) => {
+        const withoutOptimistic = current.filter((item) => item.id !== optimisticId);
+        return mergeMessage(withoutOptimistic, message);
+      });
       scrollToBottom();
     } catch (err) {
+      setMessages((current) => current.filter((item) => item.id !== optimisticId));
       setDraft(text);
       setError(err instanceof Error ? err.message : 'Le message n’a pas pu être envoyé.');
     } finally {
