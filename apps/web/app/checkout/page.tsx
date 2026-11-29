@@ -77,7 +77,14 @@ export default function CheckoutPage() {
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (items.length === 0 || submitting) return;
-    if (!validate()) return;
+    if (!validate()) {
+      window.requestAnimationFrame(() => {
+        document
+          .querySelector('.checkout-form .field em, .checkout-terms + .checkout-error')
+          ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      return;
+    }
 
     const paymentLabel =
       PAYMENT_OPTIONS.find(([value]) => value === form.payment)?.[1] ?? 'Paiement à la livraison';
@@ -107,7 +114,7 @@ export default function CheckoutPage() {
         },
         paymentMethod,
         idempotencyKey,
-        pushToken: window.localStorage.getItem('mf_push_token') ?? undefined,
+        pushToken: window.localStorage.getItem('mf_push_token') || undefined,
       });
 
       const lines = created.items.map(
@@ -145,12 +152,19 @@ export default function CheckoutPage() {
       const url = `https://wa.me/243811860632?text=${encodeURIComponent(message)}`;
       setOrder(created);
       setWhatsappUrl(url);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (error) {
       setOrderError(
         error instanceof Error
           ? error.message
           : 'La commande n’a pas pu être enregistrée. Réessayez.',
       );
+      window.requestAnimationFrame(() => {
+        document.querySelector('.checkout-error-box')?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center',
+        });
+      });
     } finally {
       setSubmitting(false);
     }
@@ -240,6 +254,11 @@ export default function CheckoutPage() {
 
         <div className="checkout-layout">
           <form className="checkout-form" onSubmit={handleSubmit} noValidate>
+            {orderError && (
+              <div className="checkout-error-box checkout-error-box--top" role="alert">
+                {orderError}
+              </div>
+            )}
             <fieldset>
               <legend>Vos coordonnées</legend>
               <div className="field-row">
@@ -367,7 +386,7 @@ export default function CheckoutPage() {
               type="submit"
               disabled={submitting}
             >
-              {submitting ? 'Enregistrement de la commande…' : 'Enregistrer et envoyer sur WhatsApp'}
+              {submitting ? 'Confirmation en cours…' : 'Confirmer ma commande'}
             </button>
           </form>
 

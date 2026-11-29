@@ -5493,3 +5493,21 @@ textarea,
     padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important;
   }
 }
+
+.checkout-submit {
+  position: relative;
+  z-index: 5;
+  margin-bottom: 18px;
+  scroll-margin-bottom: calc(92px + env(safe-area-inset-bottom));
+}
+
+.checkout-error-box--top {
+  margin-bottom: 18px;
+}
+
+@media (max-width: 960px) {
+  .checkout-submit {
+    min-height: 52px;
+    margin-bottom: 24px;
+  }
+}
