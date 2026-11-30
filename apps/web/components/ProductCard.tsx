@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { formatPrice, imageUrl, type Product } from '@/lib/api';
 import { StarIcon } from './Icons';
+import { ProductQuickAdd } from './ProductQuickAdd';
 
 interface ProductCardProps {
   product: Product;
@@ -9,11 +10,16 @@ interface ProductCardProps {
 
 export function ProductCard({ product, priority = false }: ProductCardProps) {
   const image = imageUrl(product.image);
+  const discount =
+    product.compareAtPrice && product.compareAtPrice > product.price
+      ? Math.round((1 - product.price / product.compareAtPrice) * 100)
+      : null;
 
   return (
     <article className="product-card">
       <div className="product-card__media">
         {product.badge && <span className="badge">{product.badge}</span>}
+        {discount !== null && <span className="product-card__discount">-{discount}%</span>}
         <Link
           className="product-card__media-link"
           href={`/produit/${product.slug}`}
@@ -52,6 +58,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
           )}
         </div>
       </Link>
+      <ProductQuickAdd product={product} />
     </article>
   );
 }

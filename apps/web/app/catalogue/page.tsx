@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Filters } from '@/components/Filters';
-import { ProductCard } from '@/components/ProductCard';
+import { InfiniteProducts } from '@/components/InfiniteProducts';
 import { SearchIcon } from '@/components/Icons';
 import {
   getBrands,
@@ -300,7 +300,7 @@ export default async function CataloguePage({ searchParams }: { searchParams: Se
               {search ? ` pour « ${search} »` : ''}
             </p>
             <span>
-              Page {products.meta.page} / {Math.max(products.meta.totalPages, 1)}
+              {products.meta.totalPages > 1 ? 'Chargement continu' : 'Tous les produits'}
             </span>
           </div>
 
@@ -314,66 +314,11 @@ export default async function CataloguePage({ searchParams }: { searchParams: Se
               </Link>
             </div>
           ) : (
-            <div className="catalogue-grid">
-              {products.data.map((product, index) => (
-                <ProductCard key={product.id} product={product} priority={index < 3} />
-              ))}
-            </div>
-          )}
-
-          {products.meta.totalPages > 1 && (
-            <nav className="pagination" aria-label="Pagination du catalogue">
-              {products.meta.page > 1 ? (
-                <Link
-                  className="pagination__arrow"
-                  href={buildHref(current, { page: products.meta.page - 1 })}
-                  aria-label="Page précédente"
-                >
-                  ←
-                </Link>
-              ) : (
-                <span className="pagination__arrow is-disabled">←</span>
-              )}
-
-              {Array.from({ length: products.meta.totalPages }, (_, index) => index + 1)
-                .filter((number) => {
-                  const currentPage = products.meta.page;
-                  return (
-                    number === 1 ||
-                    number === products.meta.totalPages ||
-                    Math.abs(number - currentPage) <= 1
-                  );
-                })
-                .map((number, index, list) => {
-                  const previous = list[index - 1];
-                  return (
-                    <span className="pagination__item" key={number}>
-                      {previous && number - previous > 1 && (
-                        <span className="pagination__ellipsis">…</span>
-                      )}
-                      {number === products.meta.page ? (
-                        <span className="is-current" aria-current="page">
-                          {number}
-                        </span>
-                      ) : (
-                        <Link href={buildHref(current, { page: number })}>{number}</Link>
-                      )}
-                    </span>
-                  );
-                })}
-
-              {products.meta.page < products.meta.totalPages ? (
-                <Link
-                  className="pagination__arrow"
-                  href={buildHref(current, { page: products.meta.page + 1 })}
-                  aria-label="Page suivante"
-                >
-                  →
-                </Link>
-              ) : (
-                <span className="pagination__arrow is-disabled">→</span>
-              )}
-            </nav>
+            <InfiniteProducts
+              initialProducts={products.data}
+              initialMeta={products.meta}
+              query={query}
+            />
           )}
         </div>
       </section>

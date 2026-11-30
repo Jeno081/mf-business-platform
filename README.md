@@ -178,5 +178,6 @@ Le back-office séparé `apps/admin` est documenté dans
 - [`docs/analytics.md`](docs/analytics.md)
 - [`docs/orders.md`](docs/orders.md)
 - [`docs/realtime.md`](docs/realtime.md)
+- [`docs/mobile-design.md`](docs/mobile-design.md)
 - [`docs/deploy-render.md`](docs/deploy-render.md)
 - [`packages/database/prisma/schema.prisma`](packages/database/prisma/schema.prisma)

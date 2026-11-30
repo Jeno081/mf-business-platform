@@ -7,6 +7,8 @@ import { PageTransition } from '@/components/PageTransition';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { PwaRegister } from '@/components/PwaRegister';
+import { MobileExperience } from '@/components/MobileExperience';
+import { MobileCategoryTabs } from '@/components/MobileCategoryTabs';
 import { PublicRealtime } from '@/components/PublicRealtime';
 import './globals.css';
 
@@ -54,6 +56,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         </a>
         <CartProvider>
           <Header />
+          <MobileCategoryTabs />
           <PageTransition>{children}</PageTransition>
           <Footer />
           <BottomNav />
@@ -61,6 +64,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           <PublicRealtime />
         </CartProvider>
         <PwaRegister />
+        <MobileExperience />
       </body>
     </html>
   );
