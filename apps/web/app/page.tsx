@@ -1,4 +1,5 @@
 import { CategoryCard } from '@/components/CategoryCard';
+import { FeaturedCarousel } from '@/components/FeaturedCarousel';
 import { ProductCard } from '@/components/ProductCard';
 import { SectionHead } from '@/components/SectionHead';
 import {
@@ -173,11 +174,12 @@ export default async function HomePage() {
             action={{ href: '/catalogue', label: 'Explorer les univers' }}
           />
 
-          <div className="product-grid">
+          <div className="product-grid product-grid--desktop">
             {featured.map((product, index) => (
               <ProductCard key={product.id} product={product} priority={index < 4} />
             ))}
           </div>
+          <FeaturedCarousel products={featured} />
         </div>
       </section>
 

@@ -25,10 +25,13 @@ const ITEMS = [
 const PLUS_LINKS = [
   ['Tout le catalogue', '/catalogue'],
   ['Mes commandes', '/mes-commandes'],
-  ['Livraison & retours', '/#services'],
-  ['Garantie 12 mois', '/#services'],
-  ['Notre maison', '/#values'],
+  ['Notre maison', '/contact'],
   ['Contact', '/contact'],
+] as const;
+
+const TOPICS = [
+  ['Livraison & retours', 'Bonjour, je souhaite des informations sur la livraison et les retours.'],
+  ['Garantie 12 mois', 'Bonjour, je souhaite en savoir plus sur la garantie 12 mois.'],
 ] as const;
 
 export function BottomNav() {
@@ -51,6 +54,11 @@ export function BottomNav() {
       window.removeEventListener('keydown', onKey);
     };
   }, [plusOpen]);
+
+  function openChat(message: string) {
+    setPlusOpen(false);
+    window.dispatchEvent(new CustomEvent('mf-open-chat', { detail: { message } }));
+  }
 
   function isActive(href: string): boolean {
     if (href === '/') return pathname === '/';
@@ -130,6 +138,12 @@ export function BottomNav() {
                 <span>{label}</span>
                 <em aria-hidden="true">→</em>
               </Link>
+            ))}
+            {TOPICS.map(([label, message]) => (
+              <button key={label} type="button" onClick={() => openChat(message)}>
+                <span>{label}</span>
+                <em aria-hidden="true">→</em>
+              </button>
             ))}
           </div>
 

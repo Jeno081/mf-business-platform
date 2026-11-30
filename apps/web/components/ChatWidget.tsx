@@ -160,6 +160,13 @@ export function ChatWidget() {
     if (new URLSearchParams(window.location.search).get('chat') === '1') {
       setOpen(true);
     }
+    const onOpenChat = (event: Event) => {
+      const detail = (event as CustomEvent<{ message?: string }>).detail;
+      setOpen(true);
+      if (detail?.message) setDraft(detail.message);
+    };
+    window.addEventListener('mf-open-chat', onOpenChat);
+    return () => window.removeEventListener('mf-open-chat', onOpenChat);
   }, []);
 
   useEffect(() => {

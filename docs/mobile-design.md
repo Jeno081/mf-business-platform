@@ -63,3 +63,14 @@ la mise à jour des anciens assets après cette refonte.
 - La page Commandes tolère les tokens expirés et les réponses partielles, et
   propose une erreur dédiée au lieu du message catalogue.
 - Cache PWA porté à mf-business-v5.
+
+
+## Finitions UX
+
+- Panier du header masqué sur mobile (la bottom nav reste la source).
+- Accueil mobile image-first, carrousel horizontal de produits vedettes.
+- Menu Plus : livraison et garantie ouvrent le chat avec un message prérempli ;
+  « Notre maison » et « Contact » ouvrent la page Contact.
+- Modale de notifications à la première ouverture de la PWA installée :
+  « Plus tard » / « Activer les notifications », permission native directe.
+- Cache PWA mf-business-v6.

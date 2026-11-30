@@ -9,6 +9,7 @@ import { Header } from '@/components/Header';
 import { PwaRegister } from '@/components/PwaRegister';
 import { MobileExperience } from '@/components/MobileExperience';
 import { PullToRefresh } from '@/components/PullToRefresh';
+import { NotificationPrompt } from '@/components/NotificationPrompt';
 import { MobileCategoryTabs } from '@/components/MobileCategoryTabs';
 import { PublicRealtime } from '@/components/PublicRealtime';
 import './globals.css';
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <PwaRegister />
         <MobileExperience />
         <PullToRefresh />
+        <NotificationPrompt />
       </body>
     </html>
   );

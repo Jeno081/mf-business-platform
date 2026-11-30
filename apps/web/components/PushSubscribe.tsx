@@ -44,6 +44,108 @@ async function prepareServiceWorker(): Promise<{
   return { registration, hadLegacy };
 }
 
+
+let directForegroundBound = false;
+
+export type PushActivationResult =
+  | { status: 'enabled' }
+  | { status: 'denied' | 'ios-install' | 'unavailable' }
+  | { status: 'error'; error: string };
+
+/**
+ * Déclenche la permission native puis l'abonnement Firebase.
+ * À appeler directement depuis un clic utilisateur (premier lancement PWA).
+ */
+export async function activatePushFromGesture(): Promise<PushActivationResult> {
+  if (!isFirebaseConfigured || typeof window === 'undefined' || !('Notification' in window)) {
+    return { status: 'unavailable' };
+  }
+
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const standalone =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    Boolean((window.navigator as Navigator & { standalone?: boolean }).standalone);
+  if (ios && !standalone) return { status: 'ios-install' };
+
+  const permission =
+    Notification.permission === 'granted'
+      ? 'granted'
+      : await Notification.requestPermission();
+  if (permission !== 'granted') return { status: 'denied' };
+
+  try {
+    const { registration, hadLegacy } = await prepareServiceWorker();
+    const { getApps, initializeApp } = await import('firebase/app');
+    const { getMessaging, getToken, deleteToken, onMessage } = await import('firebase/messaging');
+    const app =
+      getApps().find((item) => item.name === 'mf-push') ??
+      initializeApp(firebaseConfig, 'mf-push');
+    const messaging = getMessaging(app);
+    const workerVersion = window.localStorage.getItem('mf_push_worker_version');
+    if (hadLegacy || workerVersion !== 'unified-v1') {
+      try {
+        await deleteToken(messaging);
+      } catch {
+        // Pas de token à supprimer.
+      }
+    }
+
+    const token = await getToken(messaging, {
+      vapidKey: firebaseVapidKey,
+      serviceWorkerRegistration: registration,
+    });
+    if (!token) throw new Error('Firebase n’a pas retourné de token.');
+
+    const response = await fetch(`${API_URL}/api/v1/push/subscribe`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token, platform: platformName() }),
+    });
+    const payload = (await response.json().catch(() => null)) as
+      | { error?: { message?: string } }
+      | null;
+    if (!response.ok) {
+      throw new Error(payload?.error?.message ?? 'Abonnement impossible.');
+    }
+
+    const previousToken = window.localStorage.getItem('mf_push_token');
+    if (previousToken && previousToken !== token) {
+      void fetch(`${API_URL}/api/v1/push/unsubscribe`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: previousToken }),
+      }).catch(() => {});
+    }
+    window.localStorage.setItem('mf_push_token', token);
+    window.localStorage.setItem('mf_push_worker_version', 'unified-v1');
+    window.localStorage.setItem('mf_push_enabled', '1');
+
+    if (!directForegroundBound) {
+      onMessage(messaging, (message) => {
+        const notification = message.notification;
+        if (notification && Notification.permission === 'granted') {
+          const data = message.data as { url?: string } | undefined;
+          new Notification(notification.title ?? 'MF Business', {
+            body: notification.body ?? '',
+            icon: '/icons/icon-192.png',
+            data: { url: data?.url ?? '/' },
+          }).onclick = () => {
+            window.open(data?.url ?? '/', '_blank');
+          };
+        }
+      });
+      directForegroundBound = true;
+    }
+
+    return { status: 'enabled' };
+  } catch (err) {
+    return {
+      status: 'error',
+      error: err instanceof Error ? err.message : 'Notifications indisponibles.',
+    };
+  }
+}
+
 export function PushSubscribe() {
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState('');
