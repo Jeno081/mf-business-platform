@@ -6507,3 +6507,16 @@ body.mobile-plus-open { overflow: hidden; }
   }
 }
 
+/* Alignement de la modale notifications */
+.notif-prompt__icon {
+  display: flex;
+  margin: 0 auto 12px;
+}
+
+.notif-prompt .eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
