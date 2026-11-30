@@ -20,11 +20,24 @@ const STATUS_LABELS: Record<string, string> = {
 };
 
 function formatDate(value: string) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '—';
   return new Intl.DateTimeFormat('fr-FR', {
     day: '2-digit',
     month: 'long',
     year: 'numeric',
-  }).format(new Date(value));
+  }).format(date);
+}
+
+function isRenderableOrder(order: OrderResponse | null): order is OrderResponse {
+  return Boolean(
+    order &&
+      order.id &&
+      order.orderNumber &&
+      order.trackingToken &&
+      typeof order.status === 'string' &&
+      Array.isArray(order.items),
+  );
 }
 
 export default function MyOrdersPage() {
@@ -36,21 +49,36 @@ export default function MyOrdersPage() {
   const [error, setError] = useState('');
 
   async function loadFromTokens() {
-    const tokens = readOrderTokens();
-    if (tokens.length === 0) {
-      setOrders([]);
+    setLoading(true);
+    setError('');
+    try {
+      const tokens = readOrderTokens();
+      if (tokens.length === 0) {
+        setOrders([]);
+        return;
+      }
+      const results = await Promise.all(
+        tokens.map((token) => fetchTrackedOrder(token).catch(() => null)),
+      );
+      const valid = results.filter(isRenderableOrder);
+      setOrders(valid);
+      if (tokens.length > 0 && valid.length === 0) {
+        setError('Vos commandes n’ont pas pu être chargées. Réessayez ou utilisez votre téléphone.');
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Impossible de charger vos commandes.');
+    } finally {
       setLoading(false);
-      return;
     }
-    const results = await Promise.all(
-      tokens.map((token) => fetchTrackedOrder(token).catch(() => null)),
-    );
-    setOrders(results.filter((order): order is OrderResponse => Boolean(order)));
-    setLoading(false);
   }
 
   useEffect(() => {
     void loadFromTokens();
+    const refresh = () => {
+      if (document.visibilityState === 'visible') void loadFromTokens();
+    };
+    document.addEventListener('visibilitychange', refresh);
+    return () => document.removeEventListener('visibilitychange', refresh);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -68,7 +96,7 @@ export default function MyOrdersPage() {
       const full = await Promise.all(
         found.map((order) => fetchTrackedOrder(order.trackingToken).catch(() => null)),
       );
-      setOrders(full.filter((order): order is OrderResponse => Boolean(order)));
+      setOrders(full.filter(isRenderableOrder));
       setLookupOpen(false);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Recherche impossible.');
@@ -145,7 +173,7 @@ export default function MyOrdersPage() {
                 <div className="order-card__body">
                   <div>
                     <span>Articles</span>
-                    <strong>{order.items.reduce((sum, item) => sum + item.quantity, 0)}</strong>
+                    <strong>{order.items.reduce((sum, item) => sum + (item.quantity || 0), 0)}</strong>
                   </div>
                   <div>
                     <span>Total</span>

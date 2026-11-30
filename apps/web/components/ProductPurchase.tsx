@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { formatPrice, type ProductDetail } from '@/lib/api';
 import { useCart } from './CartProvider';
-import { CartIcon, WhatsappIcon } from './Icons';
+import { CartIcon } from './Icons';
 
 export function ProductPurchase({ product }: { product: ProductDetail }) {
   const availableVariants = product.variants.filter((variant) => variant.stockQuantity > 0);
@@ -38,12 +38,6 @@ export function ProductPurchase({ product }: { product: ProductDetail }) {
     setAdded(true);
     window.setTimeout(() => setAdded(false), 2200);
   }
-
-  const message = encodeURIComponent(
-    `Bonjour MF Business, je souhaite commander :\n\n${product.name}${
-      label ? ` — ${label}` : ''
-    }\nQuantité : ${quantity}\nPrix : ${formatPrice(total)}\n\nMerci de me confirmer la disponibilité.`,
-  );
 
   return (
     <div className="purchase">
@@ -104,14 +98,6 @@ export function ProductPurchase({ product }: { product: ProductDetail }) {
         <button className="btn btn--dark purchase__cta" type="button" onClick={handleAddToCart}>
           <CartIcon /> {added ? 'Ajouté au panier' : 'Ajouter au panier'}
         </button>
-        <a
-          className="btn btn--outline purchase__cta"
-          href={`https://wa.me/243811860632?text=${message}`}
-          target="_blank"
-          rel="noopener"
-        >
-          <WhatsappIcon /> Commander sur WhatsApp
-        </a>
       </div>
       {added && (
         <p className="purchase__added">

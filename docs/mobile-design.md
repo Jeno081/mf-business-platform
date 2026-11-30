@@ -51,3 +51,15 @@ Le footer complet reste affiché sur desktop uniquement.
 
 Le cache du service worker public est passé en `mf-business-v4` afin de forcer
 la mise à jour des anciens assets après cette refonte.
+
+
+## Corrections parcours d’achat
+
+- WhatsApp retiré de la fiche produit et de l’écran de confirmation.
+- Le panier est vidé automatiquement après création de la commande.
+- Le bouton + et le tap sur une carte ouvrent une **bottom sheet de variante**.
+- Un **pull-to-refresh** tactile a été ajouté comme secours réseau ; il ne
+  remplace pas les événements Socket.io qui restent prioritaires.
+- La page Commandes tolère les tokens expirés et les réponses partielles, et
+  propose une erreur dédiée au lieu du message catalogue.
+- Cache PWA porté à mf-business-v5.

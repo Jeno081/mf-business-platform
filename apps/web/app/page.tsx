@@ -79,13 +79,8 @@ export default async function HomePage() {
               <a className="btn btn--gold" href="/catalogue">
                 Explorer la sélection <ArrowIcon />
               </a>
-              <a
-                className="btn btn--ghost-light"
-                href="https://wa.me/243811860632?text=Bonjour%20MF%20Business%2C%20j%27aimerais%20un%20conseil."
-                target="_blank"
-                rel="noopener"
-              >
-                <WhatsappIcon /> Commander sur WhatsApp
+              <a className="btn btn--ghost-light" href="/contact">
+                <WhatsappIcon /> Parler à un conseiller
               </a>
             </div>
             <dl className="hero__stats">

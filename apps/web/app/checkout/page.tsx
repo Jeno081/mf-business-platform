@@ -6,7 +6,6 @@ import { createOrder, formatPrice, imageUrl, type OrderResponse } from '@/lib/ap
 import { rememberOrderToken } from '@/lib/orders';
 import { useCart } from '@/components/CartProvider';
 import { deliveryFee } from '@/lib/cart';
-import { WhatsappIcon } from '@/components/Icons';
 
 const PAYMENT_OPTIONS = [
   ['cod', 'Paiement à la livraison'],
@@ -43,7 +42,6 @@ export default function CheckoutPage() {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [terms, setTerms] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
   const [order, setOrder] = useState<OrderResponse | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [orderError, setOrderError] = useState('');
@@ -118,42 +116,9 @@ export default function CheckoutPage() {
         pushToken: window.localStorage.getItem('mf_push_token') || undefined,
       });
 
-      const lines = created.items.map(
-        (item, index) =>
-          `${index + 1}. ${item.productName}${item.variantLabel ? ` — ${item.variantLabel}` : ''}\n   Quantité : ${item.quantity} · ${formatPrice(item.lineTotal)}`,
-      );
-
-      const message = [
-        'NOUVELLE COMMANDE — MF BUSINESS',
-        `Commande : ${created.orderNumber}`,
-        '',
-        `Client : ${form.name}`,
-        `Téléphone : ${form.phone}`,
-        form.email ? `E-mail : ${form.email}` : null,
-        `Ville : ${form.city}`,
-        `Commune : ${form.commune}`,
-        `Adresse : ${form.address}`,
-        note ? `Note : ${note}` : null,
-        '',
-        'PRODUITS',
-        ...lines,
-        '',
-        `Sous-total : ${formatPrice(created.subtotal)}`,
-        `Livraison : ${created.deliveryFee === 0 ? 'Offerte' : formatPrice(created.deliveryFee)}`,
-        `TOTAL : ${formatPrice(created.total)}`,
-        '',
-        `Paiement : ${paymentLabel}`,
-        `Articles : ${created.items.reduce((sum, item) => sum + item.quantity, 0)}`,
-        '',
-        `Référence commande : ${created.orderNumber}`,
-      ]
-        .filter((line) => line !== null)
-        .join('\n');
-
-      const url = `https://wa.me/243811860632?text=${encodeURIComponent(message)}`;
       setOrder(created);
       rememberOrderToken(created.trackingToken);
-      setWhatsappUrl(url);
+      clearCart();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (error) {
       setOrderError(
@@ -231,18 +196,12 @@ export default function CheckoutPage() {
                   Voir ma facture
                 </a>
               )}
-              {whatsappUrl && (
-                <a className="btn btn--outline" href={whatsappUrl} target="_blank" rel="noopener">
-                  <WhatsappIcon /> Envoyer sur WhatsApp
-                </a>
-              )}
               <button
                 className="btn btn--outline"
                 type="button"
                 onClick={() => {
                   clearCart();
                   setOrder(null);
-                  setWhatsappUrl(null);
                 }}
               >
                 Nouvelle commande
@@ -275,7 +234,7 @@ export default function CheckoutPage() {
                   {errors.name && <em>{errors.name}</em>}
                 </label>
                 <label className="field">
-                  <span>Téléphone / WhatsApp *</span>
+                  <span>Téléphone *</span>
                   <input
                     value={form.phone}
                     onChange={(event) => update('phone', event.target.value)}

@@ -8,6 +8,7 @@ import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { PwaRegister } from '@/components/PwaRegister';
 import { MobileExperience } from '@/components/MobileExperience';
+import { PullToRefresh } from '@/components/PullToRefresh';
 import { MobileCategoryTabs } from '@/components/MobileCategoryTabs';
 import { PublicRealtime } from '@/components/PublicRealtime';
 import './globals.css';
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         </CartProvider>
         <PwaRegister />
         <MobileExperience />
+        <PullToRefresh />
       </body>
     </html>
   );
