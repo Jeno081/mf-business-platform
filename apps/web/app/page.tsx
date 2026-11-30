@@ -1,309 +1,230 @@
-import { CategoryCard } from '@/components/CategoryCard';
+import type { Metadata } from 'next';
+import Link from 'next/link';
 import { FeaturedCarousel } from '@/components/FeaturedCarousel';
+import { HomeCategoryRail } from '@/components/HomeCategoryRail';
 import { ProductCard } from '@/components/ProductCard';
-import { SectionHead } from '@/components/SectionHead';
 import {
   ArrowIcon,
   HeadsetIcon,
+  SearchIcon,
   ShieldIcon,
-  SparkIcon,
   StarIcon,
   TruckIcon,
-  WhatsappIcon,
 } from '@/components/Icons';
 import { formatPrice, getHomeData, imageUrl } from '@/lib/api';
 
-export const revalidate = 120;
+export const metadata: Metadata = {
+  title: 'MF Business — La tech choisie avec soin | Kinshasa',
+  description:
+    'iPhone, Samsung, Huawei, Xiaomi, iPad et accessoires authentiques. Livraison 24–48 h à Kinshasa, garantie 12 mois.',
+};
 
-const VALUES = [
-  {
-    icon: ShieldIcon,
-    title: 'Des appareils authentiques',
-    text: 'Chaque téléphone est vérifié, scellé et garanti 12 mois. Aucune mauvaise surprise, jamais de boîte ouverte.',
-  },
-  {
-    icon: HeadsetIcon,
-    title: 'Un conseil, pas un discours',
-    text: 'Vous avez un budget, un usage, une contrainte ? On vous dit ce qui compte vraiment, sans jargon.',
-  },
-  {
-    icon: TruckIcon,
-    title: 'Une livraison soignée',
-    text: 'Emballage protégé, livreur en main propre, créneau confirmé. Kinshasa et environs, 24–48 h.',
-  },
-  {
-    icon: SparkIcon,
-    title: 'Un suivi dans le temps',
-    text: 'Une question six mois après ? La maison reste joignable, sur WhatsApp, sans mur ni formulaire.',
-  },
-];
-
-const TESTIMONIALS = [
-  {
-    quote:
-      'J’hésitais entre deux modèles. On m’a demandé ce que j’en ferais avant de me conseiller. Deux mois après, aucun regret.',
-    name: 'Alain K.',
-    detail: 'iPhone 15',
-  },
-  {
-    quote:
-      'Commande passée sur WhatsApp à 11 h, livrée avant 18 h le même jour. Le téléphone était scellé, avec la facture.',
-    name: 'Mireille M.',
-    detail: 'Samsung Galaxy S24',
-  },
-  {
-    quote:
-      'Ma fille voulait un iPad pour l’école. On est repartis avec la bonne coque et un chargeur, sans se ruiner.',
-    name: 'Sandrine T.',
-    detail: 'iPad (2025)',
-  },
-];
+const TESTIMONIAL = {
+  quote:
+    'J’hésitais entre deux modèles. On m’a demandé ce que j’en ferais avant de me conseiller. Deux mois après, aucun regret.',
+  name: 'Alain K.',
+  detail: 'iPhone 15',
+};
 
 export default async function HomePage() {
   const { featured, categories, brands, hero, promoProducts, totalProducts } = await getHomeData();
   const heroImage = imageUrl(hero.image);
+  const essentials = promoProducts.slice(0, 3);
 
   return (
-    <main id="main">
-      <section className="hero">
-        <div className="container hero__grid">
-          <div className="hero__copy">
-            <p className="eyebrow eyebrow--light">Maison Forlife Business · Kinshasa</p>
-            <h1>
-              La tech qui vous ressemble, <em>livrée avec soin.</em>
-            </h1>
-            <p className="hero__lead">
-              iPhone, Samsung, Huawei, Xiaomi, iPad, Tecno… Des appareils authentiques, garantis
-              12 mois, choisis par des humains et livrés à votre porte.
-            </p>
-            <div className="hero__actions">
-              <a className="btn btn--gold" href="/catalogue">
-                Explorer la sélection <ArrowIcon />
-              </a>
-              <a className="btn btn--ghost-light" href="/contact">
-                <WhatsappIcon /> Parler à un conseiller
-              </a>
-            </div>
-            <dl className="hero__stats">
-              <div>
-                <dt>{totalProducts}</dt>
-                <dd>références en boutique</dd>
-              </div>
-              <div>
-                <dt>12</dt>
-                <dd>mois de garantie</dd>
-              </div>
-              <div>
-                <dt>24–48 h</dt>
-                <dd>livraison à domicile</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div className="hero__stage">
-            <span className="hero__glow" aria-hidden="true" />
-            <span className="hero__ring" aria-hidden="true" />
-            <div className="hero__device-card">
-              {heroImage && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={heroImage} alt={hero.name} width={900} height={900} />
-              )}
-            </div>
-            <div className="hero__chip hero__chip--care">
-              <ShieldIcon />
-              <div>
-                <strong>Garantie 12 mois</strong>
-                <span>Appareils vérifiés</span>
-              </div>
-            </div>
-            <div className="hero__chip hero__chip--delivery">
-              <TruckIcon />
-              <div>
-                <strong>Livraison 24–48 h</strong>
-                <span>Kinshasa</span>
-              </div>
-            </div>
-            <div className="hero__price">
-              <span>À partir de</span>
-              <strong>{formatPrice(hero.price)}</strong>
-            </div>
-          </div>
-        </div>
-
-        <div className="container hero__foot">
-          <p>Marques disponibles</p>
-          <ul className="brand-strip">
-            {brands.slice(0, 8).map((brand) => (
-              <li key={brand.id}>{brand.name}</li>
-            ))}
-          </ul>
-        </div>
+    <main className="mhome" id="main">
+      <section className="mhome-top">
+        <Link className="mhome-search" href="/catalogue" aria-label="Rechercher dans le catalogue">
+          <SearchIcon />
+          <span>Rechercher un iPhone, un iPad, un accessoire…</span>
+          <em aria-hidden="true">→</em>
+        </Link>
       </section>
 
-      <section className="section" id="categories">
-        <div className="container">
-          <SectionHead
-            eyebrow="Parcourir"
-            title={
-              <>
-                Quatre univers, une <em>même exigence.</em>
-              </>
-            }
-            note="Du flagship au premier smartphone : chaque produit est choisi pour sa fiabilité, pas pour son étiquette."
-            action={{ href: '/catalogue', label: 'Voir la sélection' }}
-          />
-
-          <div className="category-grid">
-            {categories.map((category) => (
-              <CategoryCard key={category.id} category={category} />
-            ))}
+      <section className="mhome-hero">
+        <div className="mhome-hero__copy">
+          <p className="eyebrow">Maison Forlife · Kinshasa</p>
+          <h1>
+            La tech qui vous ressemble, <em>livrée avec soin.</em>
+          </h1>
+          <p>
+            Des appareils authentiques, sélectionnés par des humains. Garantie 12 mois,
+            livraison 24–48 h.
+          </p>
+          <div className="mhome-hero__actions">
+            <Link className="mhome-btn mhome-btn--gold" href="/catalogue">
+              Explorer la sélection <ArrowIcon />
+            </Link>
+            <span>{totalProducts} références</span>
           </div>
         </div>
-      </section>
-
-      <section className="section section--products" id="featured">
-        <div className="container">
-          <SectionHead
-            eyebrow="Sélection de la maison"
-            title={
-              <>
-                Les favoris <em>du moment.</em>
-              </>
-            }
-            note="Les modèles que je recommande le plus souvent en boutique — et que je réapprovisionne le plus vite."
-            action={{ href: '/catalogue', label: 'Explorer les univers' }}
-          />
-
-          <div className="product-grid product-grid--desktop">
-            {featured.map((product, index) => (
-              <ProductCard key={product.id} product={product} priority={index < 4} />
-            ))}
+        <Link className="mhome-hero__product" href={`/produit/${hero.slug}`}>
+          <span className="mhome-hero__glow" aria-hidden="true" />
+          <div className="mhome-hero__media">
+            {heroImage && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={heroImage} alt={hero.imageAlt ?? hero.name} width={900} height={900} />
+            )}
           </div>
-          <FeaturedCarousel products={featured} />
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <div className="promo">
-            <div className="promo__copy">
-              <p className="eyebrow eyebrow--light">Les essentiels</p>
-              <h2 className="display">
-                Les petits accessoires qui <em>changent tout.</em>
-              </h2>
-              <p>
-                Une coque qui protège vraiment, un chargeur qui tient la route, un câble qui ne
-                lâche pas. Les détails font une journée sans accroc.
-              </p>
-              <a className="btn btn--gold" href="/catalogue?category=accessoires">
-                Découvrir les accessoires <ArrowIcon />
-              </a>
-            </div>
-            <div className="promo__visual">
-              {promoProducts.slice(0, 3).map((product) => {
-                const image = imageUrl(product.image);
-                return image ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    key={product.id}
-                    src={image}
-                    alt={product.imageAlt ?? product.name}
-                    width={900}
-                    height={900}
-                  />
-                ) : null;
-              })}
-            </div>
+          <div className="mhome-hero__meta">
+            <span>Sélection de la maison</span>
+            <strong>{hero.name}</strong>
+            <em>{formatPrice(hero.price)}</em>
           </div>
-        </div>
+          <span className="mhome-hero__arrow" aria-hidden="true">
+            ↗
+          </span>
+        </Link>
       </section>
 
-      <section className="section" id="values">
-        <div className="container">
-          <SectionHead
-            eyebrow="La différence MF"
-            title={
-              <>
-                Le service, <em>sans compromis.</em>
-              </>
-            }
-            note="Une boutique de quartier avec les exigences d’une grande maison. C’est tout simple, et c’est rare."
-          />
+      <div className="mhome-trust" aria-label="Nos engagements">
+        <span>
+          <TruckIcon /> Livraison 24–48 h
+        </span>
+        <span>
+          <ShieldIcon /> Garantie 12 mois
+        </span>
+        <span>
+          <HeadsetIcon /> Conseil humain
+        </span>
+      </div>
 
-          <div className="value-grid">
-            {VALUES.map((value, index) => {
-              const Icon = value.icon;
-              return (
-                <article className="value-card" key={value.title}>
-                  <span className="value-card__number">0{index + 1}</span>
-                  <span className="value-card__icon">
-                    <Icon />
-                  </span>
-                  <h3>{value.title}</h3>
-                  <p>{value.text}</p>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--reviews">
-        <div className="container">
-          <SectionHead
-            eyebrow="Ils ont acheté chez nous"
-            title={
-              <>
-                La confiance <em>se raconte.</em>
-              </>
-            }
-            note="Des clients de Kinshasa, Lubumbashi et Goma — et quelques habitués qui reviennent pour l’accompagnement avant l’achat."
-          />
-
-          <div className="review-grid">
-            {TESTIMONIALS.map((review) => (
-              <article className="review-card" key={review.name}>
-                <div className="review-card__stars" aria-label="5 étoiles sur 5">
-                  {Array.from({ length: 5 }).map((_, index) => (
-                    <StarIcon key={index} />
-                  ))}
-                </div>
-                <blockquote>« {review.quote} »</blockquote>
-                <footer>
-                  <span className="review-card__avatar">{review.name.charAt(0)}</span>
-                  <div>
-                    <strong>{review.name}</strong>
-                    <span>{review.detail}</span>
-                  </div>
-                </footer>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--cta" id="contact">
-        <div className="container cta">
+      <section className="mhome-section" id="categories">
+        <div className="mhome-section__head">
           <div>
-            <p className="eyebrow">Un doute, une hésitation ?</p>
-            <h2 className="display">
-              Parlons de votre <em>prochain téléphone.</em>
-            </h2>
+            <p className="eyebrow">Explorer</p>
+            <h2>Par univers.</h2>
           </div>
-          <div className="cta__actions">
-            <a
-              className="btn btn--dark"
-              href="https://wa.me/243811860632?text=Bonjour%20MF%20Business%2C%20je%20cherche%20un%20téléphone."
-              target="_blank"
-              rel="noopener"
-            >
-              <WhatsappIcon /> Écrire sur WhatsApp
-            </a>
-            <a className="btn btn--outline" href="tel:+243811860632">
-              +243 811 860 632
-            </a>
+          <Link href="/catalogue">Tout voir →</Link>
+        </div>
+        <HomeCategoryRail categories={categories} />
+      </section>
+
+      <section className="mhome-section mhome-section--featured" id="featured">
+        <div className="mhome-section__head">
+          <div>
+            <p className="eyebrow">La sélection</p>
+            <h2>Les favoris du moment.</h2>
+          </div>
+          <Link href="/catalogue">Tout voir →</Link>
+        </div>
+        <FeaturedCarousel products={featured} />
+        <div className="mhome-product-grid mhome-product-grid--desktop">
+          {featured.map((product, index) => (
+            <ProductCard key={product.id} product={product} priority={index < 4} />
+          ))}
+        </div>
+      </section>
+
+      <section className="mhome-promo">
+        <div className="mhome-promo__media">
+          {promoProducts[0]?.image && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={imageUrl(promoProducts[0].image) ?? ''}
+              alt={promoProducts[0].imageAlt ?? promoProducts[0].name}
+              width={900}
+              height={900}
+            />
+          )}
+        </div>
+        <div className="mhome-promo__copy">
+          <p className="eyebrow">Les essentiels</p>
+          <h2>
+            Les détails qui <em>changent tout.</em>
+          </h2>
+          <p>Une coque, un chargeur, un câble qui tient. Choisis avec la même exigence que le reste.</p>
+          <Link className="mhome-btn mhome-btn--light" href="/catalogue?category=accessoires">
+            Voir les accessoires <ArrowIcon />
+          </Link>
+        </div>
+      </section>
+
+      <section className="mhome-section">
+        <div className="mhome-section__head">
+          <div>
+            <p className="eyebrow">À compléter</p>
+            <h2>Les essentiels.</h2>
+          </div>
+          <Link href="/catalogue">Tout voir →</Link>
+        </div>
+        <div className="mhome-product-grid">
+          {essentials.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </section>
+
+      <section className="mhome-manifesto">
+        <div>
+          <p className="eyebrow eyebrow--light">La maison</p>
+          <h2>
+            Une boutique de quartier, <em>des exigences de maison.</em>
+          </h2>
+        </div>
+        <div className="mhome-manifesto__stats">
+          <div>
+            <strong>{totalProducts}</strong>
+            <span>références</span>
+          </div>
+          <div>
+            <strong>12</strong>
+            <span>mois de garantie</span>
+          </div>
+          <div>
+            <strong>24–48 h</strong>
+            <span>à Kinshasa</span>
           </div>
         </div>
+        <div className="mhome-manifesto__values">
+          <span>Appareils vérifiés</span>
+          <span>Paiement à la livraison</span>
+          <span>Conseil avant tout</span>
+        </div>
+      </section>
+
+      <section className="mhome-brands">
+        <p>Les marques de la maison</p>
+        <div>
+          {brands.slice(0, 8).map((brand) => (
+            <span key={brand.id}>{brand.name}</span>
+          ))}
+        </div>
+      </section>
+
+      <section className="mhome-section mhome-section--reviews">
+        <div className="mhome-section__head">
+          <div>
+            <p className="eyebrow">Ils ont acheté chez nous</p>
+            <h2>La confiance se raconte.</h2>
+          </div>
+        </div>
+        <article className="mhome-review">
+          <div className="mhome-review__stars" aria-label="5 étoiles sur 5">
+            {Array.from({ length: 5 }).map((_, index) => (
+              <StarIcon key={index} />
+            ))}
+          </div>
+          <blockquote>« {TESTIMONIAL.quote} »</blockquote>
+          <footer>
+            <span>{TESTIMONIAL.name.charAt(0)}</span>
+            <div>
+              <strong>{TESTIMONIAL.name}</strong>
+              <em>{TESTIMONIAL.detail}</em>
+            </div>
+          </footer>
+        </article>
+      </section>
+
+      <section className="mhome-cta">
+        <p className="eyebrow">Un doute, une hésitation ?</p>
+        <h2>
+          Parlons de votre <em>prochain téléphone.</em>
+        </h2>
+        <p>Un conseiller vous répond, sans jargon et sans pression.</p>
+        <Link className="mhome-btn mhome-btn--light" href="/contact">
+          Parler à la maison <ArrowIcon />
+        </Link>
       </section>
     </main>
   );
