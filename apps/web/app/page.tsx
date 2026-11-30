@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { FeaturedCarousel } from '@/components/FeaturedCarousel';
 import { HomeCategoryRail } from '@/components/HomeCategoryRail';
 import { ProductCard } from '@/components/ProductCard';
 import {
@@ -108,8 +107,7 @@ export default async function HomePage() {
           </div>
           <Link href="/catalogue">Tout voir →</Link>
         </div>
-        <FeaturedCarousel products={featured} />
-        <div className="mhome-product-grid mhome-product-grid--desktop">
+        <div className="mhome-product-grid mhome-product-grid--featured">
           {featured.map((product, index) => (
             <ProductCard key={product.id} product={product} priority={index < 4} />
           ))}

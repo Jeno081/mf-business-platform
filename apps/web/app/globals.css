@@ -7394,3 +7394,42 @@ body.mobile-plus-open { overflow: hidden; }
   }
 }
 
+/* Favoris : grille rÃ©guliÃ¨re, images homogÃ¨nes et responsives */
+.mhome-section--featured .mhome-product-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mhome-product-grid--featured .product-card__media {
+  aspect-ratio: 1 / 1;
+  padding: 6%;
+}
+
+.mhome-product-grid--featured .product-card__media img,
+.mhome-product-grid .product-card__media img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+@media (min-width: 700px) {
+  .mhome-product-grid,
+  .mhome-section--featured .mhome-product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .mhome-product-grid--featured .product-card__media {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@media (min-width: 961px) {
+  .mhome-section--featured .mhome-product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .mhome-product-grid--featured .product-card__media {
+    aspect-ratio: 1 / 1;
+  }
+}
+

@@ -10,7 +10,7 @@ const firebaseConfig = {
 export async function GET() {
   const script = `
 /* MF Business — service worker unique : PWA + Firebase Messaging */
-const CACHE = 'mf-business-v8';
+const CACHE = 'mf-business-v9';
 const OFFLINE_URL = '/offline';
 const PRECACHE = [
   OFFLINE_URL,
