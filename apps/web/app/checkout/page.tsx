@@ -118,6 +118,7 @@ export default function CheckoutPage() {
 
       setOrder(created);
       rememberOrderToken(created.trackingToken);
+      window.localStorage.setItem('mf_customer_phone', form.phone);
       clearCart();
       window.dispatchEvent(new CustomEvent('mf-order-tokens-changed'));
       window.dispatchEvent(new CustomEvent('mf-badges-refresh'));

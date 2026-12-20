@@ -1,15 +1,25 @@
-import { prisma } from '@mf/database';
+import { prisma, type Prisma } from '@mf/database';
 import { AppError } from '../../middlewares/error-handler';
 import { firebaseMessaging, isFirebaseConfigured } from '../../lib/firebase-admin';
 import { verifyGuestToken } from '../../lib/chat-tokens';
 import { emitAnnouncementCreated } from '../../lib/chat-realtime';
 import type { PushCampaignInput } from './schemas';
+import { getAdminBadges } from '../activity/service';
 
 interface SendOptions {
   title: string;
   body: string;
   url: string;
   type: 'MARKETING' | 'CHAT' | 'ORDER';
+  badge?: number;
+}
+
+interface PushRecipient {
+  id: string;
+  endpoint: string;
+  conversationId: string | null;
+  phone: string | null;
+  visitorToken: string | null;
 }
 
 async function conversationFromGuestToken(guestToken?: string) {
@@ -27,12 +37,22 @@ async function conversationFromGuestToken(guestToken?: string) {
   }
 }
 
+function normalizePhone(phone?: string | null): string | null {
+  if (!phone) return null;
+  const digits = phone.replace(/\D/g, '');
+  return digits.length >= 7 ? digits : null;
+}
+
 export async function subscribeToPush(
   token: string,
   userAgent: string | null,
   guestToken?: string,
+  phone?: string | null,
+  visitorToken?: string | null,
 ) {
   const conversationId = await conversationFromGuestToken(guestToken);
+  const normalizedPhone = normalizePhone(phone);
+  const normalizedVisitor = visitorToken?.trim().slice(0, 191) || null;
   return prisma.pushSubscription.upsert({
     where: { endpoint: token },
     update: {
@@ -41,6 +61,8 @@ export async function subscribeToPush(
       userAgent,
       role: 'CUSTOMER',
       ...(conversationId ? { conversationId } : {}),
+      ...(normalizedPhone ? { phone: normalizedPhone } : {}),
+      ...(normalizedVisitor ? { visitorToken: normalizedVisitor } : {}),
       revokedAt: null,
     },
     create: {
@@ -50,6 +72,8 @@ export async function subscribeToPush(
       userAgent,
       role: 'CUSTOMER',
       conversationId,
+      phone: normalizedPhone,
+      visitorToken: normalizedVisitor,
     },
   });
 }
@@ -111,15 +135,54 @@ export async function pushStats() {
   };
 }
 
+async function customerBadge(recipient: PushRecipient): Promise<number> {
+  let messages = 0;
+  let announcements = 0;
+  let orders = 0;
+
+  if (recipient.conversationId) {
+    messages = await prisma.message.count({
+      where: {
+        conversationId: recipient.conversationId,
+        senderType: 'ADMIN',
+        readAt: null,
+      },
+    });
+  }
+  if (recipient.visitorToken) {
+    announcements = await prisma.announcement.count({
+      where: { reads: { none: { visitorToken: recipient.visitorToken } } },
+    });
+  }
+  if (recipient.phone) {
+    const rows = await prisma.order.findMany({
+      where: { customerPhone: { contains: recipient.phone.slice(-9) } },
+      select: { customerSeenAt: true, updatedAt: true },
+    });
+    orders = rows.filter(
+      (order) => !order.customerSeenAt || order.updatedAt.getTime() > order.customerSeenAt.getTime(),
+    ).length;
+  }
+
+  return messages + announcements + orders;
+}
+
 async function sendToSubscriptions(
-  where: { role?: string; conversationId?: string; endpoint?: string },
+  where: Prisma.PushSubscriptionWhereInput,
   options: SendOptions,
+  badgeFor?: (recipient: PushRecipient) => Promise<number>,
 ) {
   if (!isFirebaseConfigured()) return { total: 0, success: 0, failed: 0, invalid: 0 };
 
   const subscriptions = await prisma.pushSubscription.findMany({
     where: { revokedAt: null, ...where },
-    select: { id: true, endpoint: true },
+    select: {
+      id: true,
+      endpoint: true,
+      conversationId: true,
+      phone: true,
+      visitorToken: true,
+    },
   });
 
   if (subscriptions.length === 0) {
@@ -127,45 +190,59 @@ async function sendToSubscriptions(
   }
 
   const messaging = firebaseMessaging();
-  const chunks: typeof subscriptions[] = [];
-  for (let index = 0; index < subscriptions.length; index += 500) {
-    chunks.push(subscriptions.slice(index, index + 500));
+  const groups = new Map<number | null, PushRecipient[]>();
+  for (const subscription of subscriptions) {
+    const badge = options.badge ?? (badgeFor ? await badgeFor(subscription) : null);
+    const normalizedBadge = badge && badge > 0 ? badge : null;
+    const list = groups.get(normalizedBadge) ?? [];
+    list.push(subscription);
+    groups.set(normalizedBadge, list);
   }
 
   let success = 0;
   let failed = 0;
   const invalidIds: string[] = [];
 
-  for (const chunk of chunks) {
-    const response = await messaging.sendEachForMulticast({
-      tokens: chunk.map((item) => item.endpoint),
-      notification: { title: options.title, body: options.body },
-      data: { url: options.url, type: options.type },
-      webpush: {
-        notification: {
-          icon: '/icons/icon-192.png',
-          badge: '/icons/icon-192.png',
-          tag: `mf-${options.type.toLowerCase()}`,
-          renotify: options.type !== 'MARKETING',
-        },
-        fcmOptions: { link: options.url },
-      },
-    });
+  for (const [badge, recipients] of groups) {
+    for (let index = 0; index < recipients.length; index += 500) {
+      const chunk = recipients.slice(index, index + 500);
+      const data: Record<string, string> = {
+        url: options.url,
+        type: options.type,
+        tag: `mf-${options.type.toLowerCase()}`,
+      };
+      if (badge) data.badge = String(badge);
 
-    success += response.successCount;
-    failed += response.failureCount;
-    response.responses.forEach((result, index) => {
-      if (!result.success && result.error) {
-        const code = result.error.code;
-        if (
-          code === 'messaging/registration-token-not-registered' ||
-          code === 'messaging/invalid-registration-token'
-        ) {
-          const subscription = chunk[index];
-          if (subscription) invalidIds.push(subscription.id);
+      const response = await messaging.sendEachForMulticast({
+        tokens: chunk.map((item) => item.endpoint),
+        notification: { title: options.title, body: options.body },
+        data,
+        webpush: {
+          notification: {
+            icon: '/icons/icon-192.png',
+            badge: '/icons/icon-192.png',
+            tag: `mf-${options.type.toLowerCase()}`,
+            renotify: options.type !== 'MARKETING',
+          },
+          fcmOptions: { link: options.url },
+        },
+      });
+
+      success += response.successCount;
+      failed += response.failureCount;
+      response.responses.forEach((result, responseIndex) => {
+        if (!result.success && result.error) {
+          const code = result.error.code;
+          if (
+            code === 'messaging/registration-token-not-registered' ||
+            code === 'messaging/invalid-registration-token'
+          ) {
+            const subscription = chunk[responseIndex];
+            if (subscription) invalidIds.push(subscription.id);
+          }
         }
-      }
-    });
+      });
+    }
   }
 
   if (invalidIds.length > 0) {
@@ -201,6 +278,14 @@ export async function sendPushCampaign(input: PushCampaignInput) {
     : siteUrl;
   const publicUrl = requested || '/';
 
+  const announcement = await prisma.announcement.create({
+    data: {
+      title: input.title,
+      body: input.body,
+      url: publicUrl,
+    },
+  });
+
   const result = await sendToSubscriptions(
     { role: 'CUSTOMER' },
     {
@@ -209,16 +294,12 @@ export async function sendPushCampaign(input: PushCampaignInput) {
       url: link,
       type: 'MARKETING',
     },
+    customerBadge,
   );
 
-  const announcement = await prisma.announcement.create({
-    data: {
-      title: input.title,
-      body: input.body,
-      url: publicUrl,
-      pushSuccess: result.success,
-      pushFailed: result.failed,
-    },
+  await prisma.announcement.update({
+    where: { id: announcement.id },
+    data: { pushSuccess: result.success, pushFailed: result.failed },
   });
   emitAnnouncementCreated(announcement.id);
 
@@ -247,6 +328,7 @@ export async function notifyAdminNewChat(
   guestLabel: string,
   body: string,
 ): Promise<void> {
+  const badge = (await getAdminBadges()).total;
   await sendToSubscriptions(
     { role: 'ADMIN' },
     {
@@ -254,6 +336,7 @@ export async function notifyAdminNewChat(
       body: preview(body),
       url: `https://admin-mf-business.vercel.app/messages?conversation=${conversationId}`,
       type: 'CHAT',
+      badge,
     },
   );
 }
@@ -270,6 +353,7 @@ export async function notifyCustomerNewChatReply(
       url: 'https://mf-business-platform.vercel.app/?chat=1',
       type: 'CHAT',
     },
+    customerBadge,
   );
 }
 
@@ -277,6 +361,7 @@ export async function notifyAdminNewOrder(
   orderNumber: string,
   total: string,
 ): Promise<void> {
+  const badge = (await getAdminBadges()).total;
   await sendToSubscriptions(
     { role: 'ADMIN' },
     {
@@ -284,24 +369,32 @@ export async function notifyAdminNewOrder(
       body: `${orderNumber} · ${total}`,
       url: 'https://admin-mf-business.vercel.app/commandes',
       type: 'ORDER',
+      badge,
     },
   );
 }
 
 export async function notifyCustomerOrderStatus(
   pushToken: string | null,
+  customerPhone: string | null,
   orderNumber: string,
   statusLabel: string,
   trackingUrl: string,
 ): Promise<void> {
-  if (!pushToken) return;
+  const normalizedPhone = normalizePhone(customerPhone);
+  const recipients: Prisma.PushSubscriptionWhereInput[] = [];
+  if (pushToken) recipients.push({ endpoint: pushToken });
+  if (normalizedPhone) recipients.push({ phone: normalizedPhone });
+  if (recipients.length === 0) return;
+
   await sendToSubscriptions(
-    { endpoint: pushToken },
+    recipients.length === 1 ? recipients[0]! : { OR: recipients },
     {
       title: `Commande ${orderNumber}`,
       body: statusLabel,
       url: trackingUrl,
       type: 'ORDER',
     },
+    customerBadge,
   );
 }

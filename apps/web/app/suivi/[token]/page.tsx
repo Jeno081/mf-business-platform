@@ -56,6 +56,9 @@ export default function OrderTrackingPage() {
     fetchTrackedOrder(params.token)
       .then((data) => {
         setOrder(data);
+        if (data.customer.phone) {
+          window.localStorage.setItem('mf_customer_phone', data.customer.phone);
+        }
         void markOrdersSeen([params.token]).then(() => {
           window.dispatchEvent(new CustomEvent('mf-badges-refresh'));
         });

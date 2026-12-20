@@ -11,9 +11,15 @@ export function syncAppBadge(count: number): void {
   const nav = navigator as unknown as BadgingApi;
   try {
     if (count > 0) {
-      void nav.setAppBadge?.(count).catch(() => {});
-    } else {
-      void nav.clearAppBadge?.().catch(() => {});
+      if (nav.setAppBadge) {
+        void nav.setAppBadge(count).catch(() => {});
+      }
+      return;
+    }
+    if (nav.clearAppBadge) {
+      void nav.clearAppBadge().catch(() => {});
+    } else if (nav.setAppBadge) {
+      void nav.setAppBadge(0).catch(() => {});
     }
   } catch {
     // API Badging non supportée : fallback silencieux.

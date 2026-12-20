@@ -10,27 +10,37 @@ const firebaseConfig = {
 export async function GET() {
   const script = `
 /* MF Admin — Service Worker PWA + Firebase Messaging */
-const CACHE = 'mf-admin-v2';
+const CACHE = 'mf-admin-v4';
 const PRECACHE = ['/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'];
 
 const firebaseConfig = ${JSON.stringify(firebaseConfig)};
 
 if (firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId) {
-  importScripts('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js');
-  importScripts('https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js');
-  firebase.initializeApp(firebaseConfig);
-  const messaging = firebase.messaging();
-  messaging.onBackgroundMessage((payload) => {
-    const notification = payload.notification || {};
-    const data = payload.data || {};
-    self.registration.showNotification(notification.title || 'MF Business Admin', {
-      body: notification.body || '',
-      icon: '/icons/icon-192.png',
-      badge: '/icons/icon-192.png',
-      tag: 'mf-admin-' + (data.type || 'alert'),
-      data: { url: data.url || '/' },
+  try {
+    importScripts('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js');
+    importScripts('https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js');
+    firebase.initializeApp(firebaseConfig);
+    const messaging = firebase.messaging();
+    messaging.onBackgroundMessage((payload) => {
+      const notification = payload.notification || {};
+      const data = payload.data || {};
+      if (typeof self.navigator.setAppBadge === 'function' && data.badge) {
+        const badge = Number(data.badge);
+        if (Number.isFinite(badge) && badge > 0) {
+          self.navigator.setAppBadge(badge).catch(() => {});
+        }
+      }
+      self.registration.showNotification(notification.title || 'MF Business Admin', {
+        body: notification.body || '',
+        icon: '/icons/icon-192.png',
+        badge: '/icons/icon-192.png',
+        tag: 'mf-admin-' + (data.type || 'alert'),
+        data: { url: data.url || '/' },
+      });
     });
-  });
+  } catch (error) {
+    console.warn('Initialisation Firebase Messaging admin impossible', error);
+  }
 }
 
 self.addEventListener('install', (event) => {

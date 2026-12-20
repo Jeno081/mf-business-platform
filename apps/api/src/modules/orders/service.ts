@@ -502,6 +502,7 @@ export async function updateOrderStatus(
   if (statusMessage) {
     void notifyCustomerOrderStatus(
       order.customerPushToken,
+      order.customerPhone,
       order.orderNumber,
       statusMessage,
       updated.trackingUrl,

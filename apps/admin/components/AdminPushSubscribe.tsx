@@ -33,6 +33,22 @@ function isStandalone(): boolean {
   );
 }
 
+function withTimeout<T>(promise: Promise<T>, milliseconds: number, message: string): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = window.setTimeout(() => reject(new Error(message)), milliseconds);
+    promise.then(
+      (value) => {
+        window.clearTimeout(timer);
+        resolve(value);
+      },
+      (error: unknown) => {
+        window.clearTimeout(timer);
+        reject(error);
+      },
+    );
+  });
+}
+
 export function AdminPushSubscribe() {
   const { token } = useAuth();
   const [status, setStatus] = useState<Status>('idle');
@@ -47,11 +63,20 @@ export function AdminPushSubscribe() {
       throw new Error('Les notifications nécessitent l’application installée sur l’écran d’accueil.');
     }
 
-    const registration = await navigator.serviceWorker.register('/sw.js', {
-      scope: '/',
-      updateViaCache: 'none',
-    });
-    await navigator.serviceWorker.ready;
+    const registration = await withTimeout(
+      navigator.serviceWorker.register('/sw.js', {
+        scope: '/',
+        updateViaCache: 'none',
+      }),
+      15000,
+      'Le service worker met trop de temps à répondre.',
+    );
+    registration.update().catch(() => {});
+    await withTimeout(
+      navigator.serviceWorker.ready,
+      15000,
+      'Le service worker admin n’est pas prêt.',
+    );
 
     const { getApps, initializeApp } = await import('firebase/app');
     const { getMessaging, getToken, onMessage } = await import('firebase/messaging');
@@ -59,10 +84,14 @@ export function AdminPushSubscribe() {
       getApps().find((item) => item.name === 'mf-admin-push') ??
       initializeApp(adminFirebaseConfig, 'mf-admin-push');
     const messaging = getMessaging(app);
-    const fcmToken = await getToken(messaging, {
-      vapidKey: adminFirebaseVapidKey,
-      serviceWorkerRegistration: registration,
-    });
+    const fcmToken = await withTimeout(
+      getToken(messaging, {
+        vapidKey: adminFirebaseVapidKey,
+        serviceWorkerRegistration: registration,
+      }),
+      25000,
+      'Firebase met trop de temps à générer le jeton admin.',
+    );
     if (!fcmToken) throw new Error('Firebase n’a pas retourné de token.');
 
     const response = await fetch(`${API_URL}/api/v1/admin/push/subscribe`, {

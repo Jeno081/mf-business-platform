@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { isFirebaseConfigured } from '@/lib/firebase-config';
-import { activatePushFromGesture } from './PushSubscribe';
+import { activatePushFromGesture } from '@/lib/push-client';
 import { BellIcon, CloseIcon } from './Icons';
 
 const SEEN_KEY = 'mf_notification_prompt_seen';
@@ -52,24 +52,28 @@ export function NotificationPrompt() {
   async function activate() {
     setBusy(true);
     setError('');
-    const result = await activatePushFromGesture();
-    if (result.status === 'enabled') {
-      window.localStorage.setItem(SEEN_KEY, '1');
-      setOpen(false);
+    try {
+      const result = await activatePushFromGesture();
+      if (result.status === 'enabled') {
+        window.localStorage.setItem(SEEN_KEY, '1');
+        setOpen(false);
+        return;
+      }
+      if (result.status === 'denied') {
+        window.localStorage.setItem(SEEN_KEY, '1');
+        setError('Les notifications sont bloquées. Vous pourrez les activer plus tard dans le menu Plus.');
+      } else if (result.status === 'ios-install') {
+        setError('Installez d’abord l’application sur l’écran d’accueil pour recevoir les notifications.');
+      } else if (result.status === 'error') {
+        setError(result.error);
+      } else {
+        setError('Les notifications ne sont pas disponibles sur cet appareil.');
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Notifications indisponibles.');
+    } finally {
       setBusy(false);
-      return;
     }
-    if (result.status === 'denied') {
-      window.localStorage.setItem(SEEN_KEY, '1');
-      setError('Les notifications sont bloquées. Vous pourrez les activer plus tard dans le menu Plus.');
-    } else if (result.status === 'ios-install') {
-      setError('Installez d’abord l’application sur l’écran d’accueil pour recevoir les notifications.');
-    } else if (result.status === 'error') {
-      setError(result.error);
-    } else {
-      setError('Les notifications ne sont pas disponibles sur cet appareil.');
-    }
-    setBusy(false);
   }
 
   if (!open) return null;

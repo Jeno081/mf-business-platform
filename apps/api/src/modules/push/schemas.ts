@@ -5,6 +5,8 @@ export const pushSubscribeSchema = z
     token: z.string().trim().min(20).max(500),
     platform: z.string().trim().max(40).optional(),
     guestToken: z.string().trim().max(2000).optional(),
+    phone: z.string().trim().max(32).optional(),
+    visitorToken: z.string().trim().max(191).optional(),
   })
   .strict();
 

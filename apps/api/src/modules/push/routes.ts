@@ -20,7 +20,7 @@ import { requireAdmin, requireAuth } from '../../middlewares/auth';
 
 const pushLimiter = rateLimit({
   windowMs: 10 * 60 * 1000,
-  limit: 30,
+  limit: 120,
   standardHeaders: true,
   legacyHeaders: false,
 });
@@ -36,6 +36,8 @@ pushRouter.post(
       input.token,
       req.get('user-agent') ?? null,
       input.guestToken,
+      input.phone,
+      input.visitorToken,
     );
     res.status(201).json({ data: { id: result.id } });
   }),

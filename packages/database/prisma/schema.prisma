@@ -895,6 +895,8 @@ model PushSubscription {
   userAgent      String?   @db.VarChar(255)
   role           String    @default("CUSTOMER") @db.VarChar(20)
   conversationId String?   @db.VarChar(191)
+  phone          String?   @db.VarChar(32)
+  visitorToken   String?   @db.VarChar(191)
   createdAt      DateTime  @default(now())
   revokedAt      DateTime?
 
@@ -903,6 +905,7 @@ model PushSubscription {
   @@index([userId])
   @@index([role, revokedAt])
   @@index([conversationId, revokedAt])
+  @@index([phone, revokedAt])
 }
 
 // ---------------------------------------------------------------------------

@@ -62,6 +62,8 @@ export default function MyOrdersPage() {
         tokens.map((token) => fetchTrackedOrder(token).catch(() => null)),
       );
       const valid = results.filter(isRenderableOrder);
+      const phoneHint = valid.find((order) => order.customer.phone)?.customer.phone;
+      if (phoneHint) window.localStorage.setItem('mf_customer_phone', phoneHint);
       setOrders(valid);
       void markOrdersSeen(tokens).then(() => {
         window.dispatchEvent(new CustomEvent('mf-badges-refresh'));
@@ -97,6 +99,7 @@ export default function MyOrdersPage() {
         return;
       }
       rememberOrderTokens(found.map((order) => order.trackingToken));
+      window.localStorage.setItem('mf_customer_phone', phone);
       window.dispatchEvent(new CustomEvent('mf-order-tokens-changed'));
       const full = await Promise.all(
         found.map((order) => fetchTrackedOrder(order.trackingToken).catch(() => null)),
