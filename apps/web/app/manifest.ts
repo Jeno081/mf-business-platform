@@ -8,6 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
       'Téléphones, tablettes et accessoires authentiques à Kinshasa. Livraison 24–48 h, garantie 12 mois.',
     start_url: '/',
     scope: '/',
+    id: '/',
     display: 'standalone',
     display_override: ['standalone', 'minimal-ui'],
     orientation: 'portrait',

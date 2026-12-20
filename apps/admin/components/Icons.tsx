@@ -152,3 +152,14 @@ export function MegaphoneIcon(props: IconProps) {
     </svg>
   );
 }
+
+export function QrIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="3" y="3" width="7" height="7" rx="1" />
+      <rect x="14" y="3" width="7" height="7" rx="1" />
+      <rect x="3" y="14" width="7" height="7" rx="1" />
+      <path d="M14 14h3v3h-3zM17 17h4v4h-4zM20 14h1M14 20h1" />
+    </svg>
+  );
+}

@@ -17,6 +17,7 @@ import {
   OrdersIcon,
   SettingsIcon,
   StockIcon,
+  QrIcon,
 } from './Icons';
 
 const NAV = [
@@ -27,6 +28,7 @@ const NAV = [
   { href: '/stocks', label: 'Stocks', icon: StockIcon },
   { href: '/statistiques', label: 'Statistiques', icon: ChartIcon },
   { href: '/marketing', label: 'Marketing', icon: MegaphoneIcon },
+  { href: '/qr', label: 'QR Code', icon: QrIcon },
   { href: '/parametres', label: 'Paramètres', icon: SettingsIcon },
 ];
 
@@ -37,6 +39,7 @@ function titleFor(pathname: string): { eyebrow: string; title: string } {
   if (pathname === '/messages') return { eyebrow: 'Relation client', title: 'Messages' };
   if (pathname === '/statistiques') return { eyebrow: 'Pilotage', title: 'Statistiques' };
   if (pathname === '/marketing') return { eyebrow: 'Marketing', title: 'Notifications' };
+  if (pathname === '/qr') return { eyebrow: 'Boutique', title: 'QR Code' };
   if (pathname === '/produits/nouveau') return { eyebrow: 'Catalogue', title: 'Nouveau produit' };
   if (pathname.startsWith('/produits/')) return { eyebrow: 'Catalogue', title: 'Modifier le produit' };
   if (pathname === '/produits') return { eyebrow: 'Catalogue', title: 'Produits' };

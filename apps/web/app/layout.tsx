@@ -10,6 +10,7 @@ import { PwaRegister } from '@/components/PwaRegister';
 import { MobileExperience } from '@/components/MobileExperience';
 import { PullToRefresh } from '@/components/PullToRefresh';
 import { NotificationPrompt } from '@/components/NotificationPrompt';
+import { InstallPrompt } from '@/components/InstallPrompt';
 import { MobileCategoryTabs } from '@/components/MobileCategoryTabs';
 import { PublicRealtime } from '@/components/PublicRealtime';
 import './globals.css';
@@ -45,6 +46,12 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="fr">
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__mfInstallPrompt=e;window.dispatchEvent(new CustomEvent('mf-install-available'));});",
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -69,6 +76,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <MobileExperience />
         <PullToRefresh />
         <NotificationPrompt />
+        <InstallPrompt />
       </body>
     </html>
   );

@@ -2838,3 +2838,146 @@ textarea,
     font-size: 0.55rem;
   }
 }
+/* QR code boutique */
+.admin-qr-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.admin-qr-card {
+  display: flex;
+  justify-content: center;
+  padding: 26px;
+  background: var(--surface);
+}
+
+.admin-qr-card__frame {
+  width: min(100%, 500px);
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  text-align: center;
+}
+
+.admin-qr-card__brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.admin-qr-card__brand strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.admin-qr-card__brand em {
+  display: block;
+  color: var(--muted-2);
+  font-size: 0.52rem;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.admin-qr-card__frame > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: #f3efe6;
+}
+
+.admin-qr-card__frame > p {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.admin-qr-url {
+  display: block;
+  margin: 14px 0;
+  padding: 11px 12px;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.72rem;
+}
+
+.admin-qr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-qr-actions .admin-btn {
+  text-decoration: none;
+}
+
+.admin-qr-help {
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.admin-qr-help h4 {
+  margin: 0 0 8px;
+  font-size: 0.7rem;
+}
+
+.admin-qr-help ul {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding-left: 17px;
+  color: var(--muted);
+  font-size: 0.62rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .admin-qr-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-qr-card {
+    padding: 16px;
+  }
+}
+
+@media print {
+  .admin-sidebar,
+  .admin-topbar,
+  .admin-qr-info {
+    display: none !important;
+  }
+
+  .admin-qr-grid {
+    display: block;
+  }
+
+  .admin-qr-card {
+    padding: 0;
+    border: 0;
+  }
+
+  .admin-qr-card__frame {
+    width: 15cm;
+    margin: 0 auto;
+    border: 0;
+  }
+}
+
