@@ -80,6 +80,13 @@ export default function QrCodePage() {
             >
               Télécharger SVG
             </a>
+            <button
+              className="admin-btn admin-btn--outline"
+              type="button"
+              onClick={() => window.print()}
+            >
+              Imprimer
+            </button>
             <a
               className="admin-btn admin-btn--ghost"
               href="/qr/mf-business-app-qr.png"

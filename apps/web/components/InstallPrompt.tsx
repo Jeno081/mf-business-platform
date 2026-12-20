@@ -54,6 +54,7 @@ export function InstallPrompt() {
       current = event;
       setDeferred(event);
       setMode(installMode(event));
+      if (event) setShowHelp(false);
     };
     sync(current);
 

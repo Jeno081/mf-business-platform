@@ -7544,11 +7544,13 @@ body.mobile-plus-open { overflow: hidden; }
 }
 
 .install-prompt__benefits li::before {
-  content: 'âœ“';
+  content: '';
   flex: none;
-  color: #3f7452;
-  font-size: 0.62rem;
-  font-weight: 700;
+  width: 6px;
+  height: 6px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: #3f7452;
 }
 
 .install-prompt__help {
