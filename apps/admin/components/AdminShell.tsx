@@ -52,7 +52,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const { user, logout } = useAuth();
-  const { unreadTotal } = useAdminChat();
+  const { badges } = useAdminChat();
   const [menuOpen, setMenuOpen] = useState(false);
   const heading = titleFor(pathname);
   const initials = [user?.firstName?.[0], user?.lastName?.[0]].filter(Boolean).join('') || 'MF';
@@ -100,9 +100,19 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               >
                 <Icon />
                 <span>{item.label}</span>
-                {item.href === '/messages' && unreadTotal > 0 && (
-                  <em className="admin-nav__badge">{unreadTotal}</em>
-                )}
+                {(() => {
+                  const count =
+                    item.href === '/messages'
+                      ? badges.messages
+                      : item.href === '/commandes'
+                        ? badges.orders
+                        : item.href === '/stocks'
+                          ? badges.stock
+                          : 0;
+                  return count > 0 ? (
+                    <em className="admin-nav__badge">{count > 99 ? '99+' : count}</em>
+                  ) : null;
+                })()}
               </Link>
             );
           })}

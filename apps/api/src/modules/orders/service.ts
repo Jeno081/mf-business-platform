@@ -264,6 +264,7 @@ export async function createOrder(input: CreateOrderInput) {
               paymentMethod: input.paymentMethod,
               notes: input.customer.note ?? null,
               customerPushToken: input.pushToken ?? null,
+              customerSeenAt: new Date(),
               items: {
                 create: preparedItems.map((item) => ({
                   productId: item.productId,

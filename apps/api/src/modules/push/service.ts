@@ -2,6 +2,7 @@ import { prisma } from '@mf/database';
 import { AppError } from '../../middlewares/error-handler';
 import { firebaseMessaging, isFirebaseConfigured } from '../../lib/firebase-admin';
 import { verifyGuestToken } from '../../lib/chat-tokens';
+import { emitAnnouncementCreated } from '../../lib/chat-realtime';
 import type { PushCampaignInput } from './schemas';
 
 interface SendOptions {
@@ -219,6 +220,7 @@ export async function sendPushCampaign(input: PushCampaignInput) {
       pushFailed: result.failed,
     },
   });
+  emitAnnouncementCreated(announcement.id);
 
   await prisma.auditLog.create({
     data: {

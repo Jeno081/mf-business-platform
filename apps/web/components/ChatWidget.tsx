@@ -12,6 +12,7 @@ import {
   type ChatMessage,
 } from '@/lib/chat';
 import { ChatIcon, CloseIcon, SendIcon } from './Icons';
+import { useBadges } from './BadgeProvider';
 
 const TOKEN_KEY = 'mf_chat_guest_token';
 
@@ -41,6 +42,7 @@ export function ChatWidget() {
   const [unread, setUnread] = useState(0);
   const [typing, setTyping] = useState(false);
   const [draft, setDraft] = useState('');
+  const { messages: serverUnreadMessages } = useBadges();
 
   const socketRef = useRef<Socket | null>(null);
   const initialized = useRef(false);
@@ -62,6 +64,7 @@ export function ChatWidget() {
     try {
       await markChatRead(activeToken, activeSession.id);
       setUnread(0);
+      window.dispatchEvent(new CustomEvent('mf-badges-refresh'));
     } catch {
       // Le badge ne doit pas bloquer la conversation.
     }
@@ -91,6 +94,7 @@ export function ChatWidget() {
     socket.on('message:new', (message: ChatMessage) => {
       if (message.conversationId !== activeSession.id) return;
       setMessages((current) => mergeMessage(current, message));
+      window.dispatchEvent(new CustomEvent('mf-badges-refresh'));
       if (!openRef.current && message.senderType === 'ADMIN') {
         setUnread((count) => count + 1);
       }
@@ -135,6 +139,7 @@ export function ChatWidget() {
       const stored = window.localStorage.getItem(TOKEN_KEY) ?? undefined;
       const result = await createChatSession(stored);
       window.localStorage.setItem(TOKEN_KEY, result.guestToken);
+      window.dispatchEvent(new CustomEvent('mf-badges-refresh'));
       setToken(result.guestToken);
       setSession(result.conversation);
       setMessages(result.messages);
@@ -396,7 +401,9 @@ export function ChatWidget() {
         >
           <ChatIcon />
           <span className="chat-bubble__label">Une question ?</span>
-          {unread > 0 && <span className="chat-bubble__count">{unread}</span>}
+          {!open && Math.max(unread, serverUnreadMessages) > 0 && (
+            <span className="chat-bubble__count">{Math.max(unread, serverUnreadMessages)}</span>
+          )}
         </button>
       )}
     </div>

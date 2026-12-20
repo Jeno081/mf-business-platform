@@ -446,6 +446,7 @@ model Order {
   paymentMethod    PaymentMethod @default(CASH_ON_DELIVERY)
   notes            String?       @db.Text
   customerPushToken String?      @db.VarChar(500)
+  customerSeenAt    DateTime?
   placedAt         DateTime      @default(now())
   confirmedAt      DateTime?
   deliveredAt      DateTime?
@@ -942,5 +943,20 @@ model Announcement {
   publishedAt DateTime @default(now())
   createdAt   DateTime @default(now())
 
+  reads AnnouncementRead[]
+
   @@index([publishedAt])
+}
+
+model AnnouncementRead {
+  id             String   @id @default(cuid())
+  visitorToken   String   @db.VarChar(191)
+  announcementId String
+  readAt         DateTime @default(now())
+
+  announcement Announcement @relation(fields: [announcementId], references: [id], onDelete: Cascade)
+
+  @@unique([visitorToken, announcementId])
+  @@index([visitorToken])
+  @@index([announcementId])
 }

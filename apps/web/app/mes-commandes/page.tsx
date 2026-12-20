@@ -8,6 +8,7 @@ import {
   readOrderTokens,
   rememberOrderTokens,
 } from '@/lib/orders';
+import { markOrdersSeen } from '@/lib/activity';
 
 const STATUS_LABELS: Record<string, string> = {
   PENDING: 'En attente',
@@ -62,6 +63,9 @@ export default function MyOrdersPage() {
       );
       const valid = results.filter(isRenderableOrder);
       setOrders(valid);
+      void markOrdersSeen(tokens).then(() => {
+        window.dispatchEvent(new CustomEvent('mf-badges-refresh'));
+      });
       if (tokens.length > 0 && valid.length === 0) {
         setError('Vos commandes n’ont pas pu être chargées. Réessayez ou utilisez votre téléphone.');
       }
@@ -93,10 +97,14 @@ export default function MyOrdersPage() {
         return;
       }
       rememberOrderTokens(found.map((order) => order.trackingToken));
+      window.dispatchEvent(new CustomEvent('mf-order-tokens-changed'));
       const full = await Promise.all(
         found.map((order) => fetchTrackedOrder(order.trackingToken).catch(() => null)),
       );
       setOrders(full.filter(isRenderableOrder));
+      void markOrdersSeen(found.map((order) => order.trackingToken)).then(() => {
+        window.dispatchEvent(new CustomEvent('mf-badges-refresh'));
+      });
       setLookupOpen(false);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Recherche impossible.');

@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { io } from 'socket.io-client';
 import { API_URL } from '@/lib/api';
 import { InvoiceViewer } from '@/components/InvoiceViewer';
+import { markOrdersSeen } from '@/lib/activity';
 import {
   fetchTrackedOrder,
   formatPrice,
@@ -53,7 +54,12 @@ export default function OrderTrackingPage() {
     if (!silent) setLoading(true);
     setError('');
     fetchTrackedOrder(params.token)
-      .then(setOrder)
+      .then((data) => {
+        setOrder(data);
+        void markOrdersSeen([params.token]).then(() => {
+          window.dispatchEvent(new CustomEvent('mf-badges-refresh'));
+        });
+      })
       .catch((err) => setError(err instanceof Error ? err.message : 'Commande introuvable.'))
       .finally(() => setLoading(false));
   }

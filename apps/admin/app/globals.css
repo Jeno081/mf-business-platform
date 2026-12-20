@@ -2981,3 +2981,9 @@ textarea,
   }
 }
 
+.admin-nav__badge {
+  background: #d94a4a;
+  color: #fff;
+  font-weight: 700;
+}
+

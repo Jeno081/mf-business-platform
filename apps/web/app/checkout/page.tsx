@@ -119,6 +119,8 @@ export default function CheckoutPage() {
       setOrder(created);
       rememberOrderToken(created.trackingToken);
       clearCart();
+      window.dispatchEvent(new CustomEvent('mf-order-tokens-changed'));
+      window.dispatchEvent(new CustomEvent('mf-badges-refresh'));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (error) {
       setOrderError(

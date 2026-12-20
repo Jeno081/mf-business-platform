@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useCart } from './CartProvider';
+import { useBadges } from './BadgeProvider';
 import { PwaInstall } from './PwaInstall';
 import { PushSubscribe } from './PushSubscribe';
 import {
@@ -37,6 +38,7 @@ const TOPICS = [
 export function BottomNav() {
   const pathname = usePathname();
   const { count } = useCart();
+  const { orders } = useBadges();
   const [plusOpen, setPlusOpen] = useState(false);
 
   useEffect(() => {
@@ -85,6 +87,9 @@ export function BottomNav() {
                 <Icon />
                 {item.href === '/panier' && count > 0 && (
                   <em className="bottom-nav__badge">{count}</em>
+                )}
+                {item.href === '/mes-commandes' && orders > 0 && (
+                  <em className="bottom-nav__badge">{orders > 99 ? '99+' : orders}</em>
                 )}
               </span>
               <span>{item.label}</span>

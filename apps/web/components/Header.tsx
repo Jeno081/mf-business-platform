@@ -5,10 +5,10 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { formatPrice, imageUrl } from '@/lib/api';
 import { fetchAnnouncements, type Announcement } from '@/lib/announcements';
+import { markAnnouncementsRead as markAnnouncementsReadApi } from '@/lib/activity';
 import { useCart } from './CartProvider';
+import { useBadges } from './BadgeProvider';
 import { BellIcon, CartIcon, CloseIcon, MenuIcon, SearchIcon } from './Icons';
-
-const ANNOUNCEMENTS_READ_KEY = 'mf_announcements_read';
 
 function formatAnnouncementDate(value: string): string {
   return new Intl.DateTimeFormat('fr-FR', {
@@ -34,8 +34,8 @@ export function Header() {
   const [cartOpen, setCartOpen] = useState(false);
   const [announcementsOpen, setAnnouncementsOpen] = useState(false);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
-  const [unreadAnnouncements, setUnreadAnnouncements] = useState(0);
   const announcementsOpenRef = useRef(false);
+  const { announcements: unreadAnnouncements, refresh: refreshBadges } = useBadges();
   const { items, count, subtotal, setQuantity, removeItem } = useCart();
 
   useEffect(() => {
@@ -64,17 +64,13 @@ export function Header() {
     setAnnouncementsOpen(false);
   }
 
-  function markAnnouncementsRead(rows: Announcement[]): void {
-    const stored = window.localStorage.getItem(ANNOUNCEMENTS_READ_KEY);
-    let previous: string[] = [];
+  async function markAnnouncementsRead(rows: Announcement[]): Promise<void> {
     try {
-      previous = stored ? (JSON.parse(stored) as string[]) : [];
+      await markAnnouncementsReadApi(rows.map((row) => row.id));
+      await refreshBadges();
     } catch {
-      previous = [];
+      // La lecture locale reste silencieuse si l’API est indisponible.
     }
-    const merged = [...new Set([...rows.map((row) => row.id), ...previous])].slice(0, 100);
-    window.localStorage.setItem(ANNOUNCEMENTS_READ_KEY, JSON.stringify(merged));
-    setUnreadAnnouncements(0);
   }
 
   useEffect(() => {
@@ -89,23 +85,9 @@ export function Header() {
         const rows = await fetchAnnouncements(20);
         if (cancelled) return;
         setAnnouncements(rows);
-        const stored = window.localStorage.getItem(ANNOUNCEMENTS_READ_KEY);
-        if (!stored) {
-          setUnreadAnnouncements(rows.length);
-          return;
-        }
         if (announcementsOpenRef.current) {
-          markAnnouncementsRead(rows);
-          return;
+          void markAnnouncementsRead(rows);
         }
-        let parsed: string[] = [];
-        try {
-          parsed = JSON.parse(stored) as string[];
-        } catch {
-          parsed = [];
-        }
-        const read = new Set(parsed);
-        setUnreadAnnouncements(rows.filter((row) => !read.has(row.id)).length);
       } catch {
         // La cloche reste silencieuse si l’API est indisponible.
       }
@@ -189,7 +171,7 @@ export function Header() {
               onClick={() => {
                 announcementsOpenRef.current = true;
                 setAnnouncementsOpen(true);
-                markAnnouncementsRead(announcements);
+                void markAnnouncementsRead(announcements);
                 setMenuOpen(false);
                 setSearchOpen(false);
                 setCartOpen(false);

@@ -77,6 +77,7 @@ export function initChatRealtime(httpServer: HttpServer): Server {
         guestToken?: string;
         token?: string;
         orderToken?: string;
+        orderTokens?: string[];
       };
 
       if (auth.role === 'admin') {
@@ -103,6 +104,15 @@ export function initChatRealtime(httpServer: HttpServer): Server {
           const orderId = verifyOrderToken(auth.orderToken);
           socket.data.orderId = orderId;
           socket.join(`order:${orderId}`);
+        }
+        if (Array.isArray(auth.orderTokens)) {
+          for (const token of auth.orderTokens.slice(0, 30)) {
+            try {
+              socket.join(`order:${verifyOrderToken(token)}`);
+            } catch {
+              // Jeton de suivi expiré : le socket public reste connecté.
+            }
+          }
         }
         socket.emit('public:ready');
         next();

@@ -577,3 +577,16 @@ export async function fetchOrderInvoice(token: string, orderId: string): Promise
   if (!response.ok) throw new Error('Facture indisponible.');
   return response.blob();
 }
+
+export interface AdminBadges {
+  messages: number;
+  announcements: number;
+  orders: number;
+  stock: number;
+  total: number;
+  updatedAt: string;
+}
+
+export function fetchAdminBadges(token: string): Promise<{ data: AdminBadges }> {
+  return apiFetch<{ data: AdminBadges }>('/api/v1/admin/activity/summary', { token });
+}

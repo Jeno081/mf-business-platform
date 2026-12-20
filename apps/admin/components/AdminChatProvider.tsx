@@ -12,13 +12,15 @@ import {
 } from 'react';
 import { io, type Socket } from 'socket.io-client';
 import { API_URL } from '@/lib/api';
-import { fetchAdminChatConversations } from '@/lib/api';
+import { fetchAdminBadges, type AdminBadges } from '@/lib/api';
+import { syncAppBadge } from '@/lib/app-badge';
 import { useAuth } from './AuthProvider';
 
 interface AdminChatContextValue {
   socket: Socket | null;
   connected: boolean;
   unreadTotal: number;
+  badges: AdminBadges;
   soundEnabled: boolean;
   toggleSound: () => void;
   refreshUnread: () => Promise<void>;
@@ -31,17 +33,34 @@ export function AdminChatProvider({ children }: { children: ReactNode }) {
   const [socket, setSocket] = useState<Socket | null>(null);
   const [connected, setConnected] = useState(false);
   const [unreadTotal, setUnreadTotal] = useState(0);
+  const [badges, setBadges] = useState<AdminBadges>({
+    messages: 0,
+    announcements: 0,
+    orders: 0,
+    stock: 0,
+    total: 0,
+    updatedAt: '',
+  });
   const [soundEnabled, setSoundEnabled] = useState(true);
   const soundEnabledRef = useRef(true);
   const audioRef = useRef<AudioContext | null>(null);
 
+  useEffect(() => {
+    if (token) return;
+    syncAppBadge(0);
+    setUnreadTotal(0);
+    setBadges({ messages: 0, announcements: 0, orders: 0, stock: 0, total: 0, updatedAt: '' });
+  }, [token]);
+
   const refreshUnread = useCallback(async () => {
     if (!token) return;
     try {
-      const result = await fetchAdminChatConversations(token, { perPage: 50 });
-      setUnreadTotal(result.data.reduce((total, item) => total + item.unreadCount, 0));
+      const result = await fetchAdminBadges(token);
+      setBadges(result.data);
+      setUnreadTotal(result.data.messages);
+      syncAppBadge(result.data.total);
     } catch {
-      // La pastille ne bloque pas l’admin.
+      // La pastille ne bloque pas l'admin.
     }
   }, [token]);
 
@@ -124,21 +143,26 @@ export function AdminChatProvider({ children }: { children: ReactNode }) {
     });
 
     chatSocket.on('order:created', (payload: unknown) => {
+      void refreshUnread();
       playSound();
       window.dispatchEvent(new CustomEvent('mf-admin-order', { detail: payload }));
     });
 
     chatSocket.on('order:updated', (payload: unknown) => {
+      void refreshUnread();
       window.dispatchEvent(new CustomEvent('mf-admin-order', { detail: payload }));
     });
 
     chatSocket.on('catalog:updated', (payload: unknown) => {
+      void refreshUnread();
       window.dispatchEvent(new CustomEvent('mf-admin-catalog', { detail: payload }));
     });
 
     setSocket(chatSocket);
+    const poll = window.setInterval(() => void refreshUnread(), 30000);
 
     return () => {
+      window.clearInterval(poll);
       chatSocket.disconnect();
       setSocket(null);
       setConnected(false);
@@ -146,8 +170,8 @@ export function AdminChatProvider({ children }: { children: ReactNode }) {
   }, [token, refreshUnread, playSound]);
 
   const value = useMemo<AdminChatContextValue>(
-    () => ({ socket, connected, unreadTotal, soundEnabled, toggleSound, refreshUnread }),
-    [socket, connected, unreadTotal, soundEnabled, toggleSound, refreshUnread],
+    () => ({ socket, connected, unreadTotal, badges, soundEnabled, toggleSound, refreshUnread }),
+    [socket, connected, unreadTotal, badges, soundEnabled, toggleSound, refreshUnread],
   );
 
   return <AdminChatContext.Provider value={value}>{children}</AdminChatContext.Provider>;

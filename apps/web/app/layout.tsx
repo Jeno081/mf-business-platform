@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { BottomNav } from '@/components/BottomNav';
+import { BadgeProvider } from '@/components/BadgeProvider';
 import { CartProvider } from '@/components/CartProvider';
 import { ChatWidget } from '@/components/ChatWidget';
 import { PageTransition } from '@/components/PageTransition';
@@ -64,13 +65,15 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           Aller au contenu
         </a>
         <CartProvider>
-          <Header />
-          <MobileCategoryTabs />
-          <PageTransition>{children}</PageTransition>
-          <Footer />
-          <BottomNav />
-          <ChatWidget />
-          <PublicRealtime />
+          <BadgeProvider>
+            <Header />
+            <MobileCategoryTabs />
+            <PageTransition>{children}</PageTransition>
+            <Footer />
+            <BottomNav />
+            <ChatWidget />
+            <PublicRealtime />
+          </BadgeProvider>
         </CartProvider>
         <PwaRegister />
         <MobileExperience />

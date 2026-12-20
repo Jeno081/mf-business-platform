@@ -10,7 +10,7 @@ const firebaseConfig = {
 export async function GET() {
   const script = `
 /* MF Admin — Service Worker PWA + Firebase Messaging */
-const CACHE = 'mf-admin-v1';
+const CACHE = 'mf-admin-v2';
 const PRECACHE = ['/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'];
 
 const firebaseConfig = ${JSON.stringify(firebaseConfig)};

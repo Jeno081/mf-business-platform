@@ -73,3 +73,11 @@ export function emitOrderUpdated(
   chatServer.to(`order:${orderId}`).emit('order:updated', event);
   chatServer.to('admin:inbox').emit('order:updated', event);
 }
+
+
+export function emitAnnouncementCreated(announcementId: string): void {
+  if (!chatServer) return;
+  const payload = { announcementId, at: new Date().toISOString() };
+  chatServer.to('catalog').emit('announcement:created', payload);
+  chatServer.to('admin:inbox').emit('announcement:created', payload);
+}

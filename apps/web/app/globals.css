@@ -7626,3 +7626,14 @@ body.mobile-plus-open { overflow: hidden; }
   }
 }
 
+/* Pastilles d'activitÃ© â€” rouge MF */
+.bottom-nav > a[href='/mes-commandes'] .bottom-nav__badge,
+.bottom-nav > a[href='/mes-commandes'].is-active .bottom-nav__badge {
+  border: 2px solid var(--surface);
+  background: #d94a4a;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1;
+}
+
+
