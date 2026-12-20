@@ -6,6 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
@@ -29,10 +30,13 @@ const BadgeContext = createContext<BadgeContextValue | null>(null);
 
 export function BadgeProvider({ children }: { children: ReactNode }) {
   const [badges, setBadges] = useState<ActivityBadges>(EMPTY);
+  const requestSequence = useRef(0);
 
   const refresh = useCallback(async () => {
+    const sequence = ++requestSequence.current;
     try {
       const data = await fetchPublicBadges();
+      if (sequence !== requestSequence.current) return;
       setBadges(data);
       syncAppBadge(data.total);
     } catch {
