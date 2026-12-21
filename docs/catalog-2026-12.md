@@ -110,6 +110,10 @@ de 188 produits est désactivé pour éviter de réintroduire l'ancien catalogue
 - Stock initial : 10 par variante ; toutes les images utilisent le placeholder.
 - 189 anciens produits archivés, toujours présents pour l'historique.
 - 9 commandes et 11 lignes de commande historiques conservées.
+- Réexécution de l'import testée : 0 création, 155 mises à jour, 0 archivage
+  supplémentaire. Le stock n'est pas réinitialisé.
+- Commande de test : 2 × Samsung Galaxy Z Fold 3 256 Go à 544,50 $ ;
+  sous-total et total serveur de 1 089,00 $, stock décrémenté puis restauré.
 - Catégories vides (Tablettes, Audio, Accessoires) masquées des filtres publics ;
   la navigation publique pointe vers les marques utiles et la catégorie
   Smartphones.
