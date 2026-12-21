@@ -89,15 +89,17 @@ export default async function ProductPage({ params }: { params: Params }) {
             <h1 className="display">{product.name}</h1>
             <p className="product-detail__subtitle">{product.subtitle}</p>
 
-            <div className="product-detail__rating">
-              <span className="stars">
-                {Array.from({ length: 5 }).map((_, index) => (
-                  <StarIcon key={index} />
-                ))}
-              </span>
-              <strong>{product.rating.toFixed(1)}</strong>
-              <span>({product.reviews} avis)</span>
-            </div>
+            {product.reviews > 0 && (
+              <div className="product-detail__rating">
+                <span className="stars">
+                  {Array.from({ length: 5 }).map((_, index) => (
+                    <StarIcon key={index} />
+                  ))}
+                </span>
+                <strong>{product.rating.toFixed(1)}</strong>
+                <span>({product.reviews} avis)</span>
+              </div>
+            )}
 
             <div className="product-detail__price">
               <strong>{formatPrice(product.price)}</strong>
