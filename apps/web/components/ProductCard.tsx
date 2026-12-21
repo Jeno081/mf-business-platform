@@ -57,14 +57,20 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
           <span className="product-card__brand">{product.brand.name}</span>
           <h3 className="product-card__name">{product.name}</h3>
           <p className="product-card__meta">{product.subtitle}</p>
-          <div className="product-card__rating">
-            <StarIcon />
-            <span>{product.rating.toFixed(1)}</span>
-            <span className="product-card__reviews">({product.reviews})</span>
-            {product.stock > 0 && product.stock <= 5 && (
-              <span className="product-card__stock">Derniers exemplaires</span>
-            )}
-          </div>
+          {(product.reviews > 0 || (product.stock > 0 && product.stock <= 5)) && (
+            <div className="product-card__rating">
+              {product.reviews > 0 && (
+                <>
+                  <StarIcon />
+                  <span>{product.rating.toFixed(1)}</span>
+                  <span className="product-card__reviews">({product.reviews})</span>
+                </>
+              )}
+              {product.stock > 0 && product.stock <= 5 && (
+                <span className="product-card__stock">Derniers exemplaires</span>
+              )}
+            </div>
+          )}
           <div className="product-card__price">
             <span className="price">{formatPrice(product.price)}</span>
             {product.compareAtPrice && (
