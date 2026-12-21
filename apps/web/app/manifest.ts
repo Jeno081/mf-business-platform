@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'MF Business — Maison Forlife',
     short_name: 'MF Business',
     description:
-      'Téléphones, tablettes et accessoires authentiques à Kinshasa. Livraison 24–48 h, garantie 12 mois.',
+      'Téléphones originaux à Kinshasa : iPhone, Samsung Galaxy, Google Pixel, Huawei, Xiaomi, Honor et Oppo. Livraison 24–48 h, garantie 12 mois.',
     start_url: '/',
     scope: '/',
     id: '/',

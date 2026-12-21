@@ -3,9 +3,9 @@ import Link from 'next/link';
 const TABS = [
   ['Tout', '/catalogue'],
   ['Smartphones', '/catalogue?category=smartphones'],
-  ['Tablettes', '/catalogue?category=tablettes'],
-  ['Audio', '/catalogue?category=audio'],
-  ['Accessoires', '/catalogue?category=accessoires'],
+  ['iPhone', '/catalogue?brand=apple'],
+  ['Samsung', '/catalogue?brand=samsung'],
+  ['Google Pixel', '/catalogue?brand=google'],
   ['Nouveautés', '/catalogue?sort=newest'],
 ] as const;
 

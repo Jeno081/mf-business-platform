@@ -13,9 +13,9 @@ import {
 import { formatPrice, getHomeData, imageUrl } from '@/lib/api';
 
 export const metadata: Metadata = {
-  title: 'MF Business — La tech choisie avec soin | Kinshasa',
+  title: 'MF Business — Téléphones originaux à Kinshasa',
   description:
-    'iPhone, Samsung, Huawei, Xiaomi, iPad et accessoires authentiques. Livraison 24–48 h à Kinshasa, garantie 12 mois.',
+    'iPhone, Samsung Galaxy, Google Pixel, Huawei, Xiaomi, Honor et Oppo : des téléphones originaux, livrés à Kinshasa avec garantie 12 mois.',
 };
 
 const TESTIMONIAL = {
@@ -28,14 +28,14 @@ const TESTIMONIAL = {
 export default async function HomePage() {
   const { featured, categories, brands, hero, promoProducts, totalProducts } = await getHomeData();
   const heroImage = imageUrl(hero.image);
-  const essentials = promoProducts.slice(0, 3);
+  const essentials = featured.slice(3, 6);
 
   return (
     <main className="mhome" id="main">
       <section className="mhome-top">
         <Link className="mhome-search" href="/catalogue" aria-label="Rechercher dans le catalogue">
           <SearchIcon />
-          <span>Rechercher un iPhone, un iPad, un accessoire…</span>
+          <span>Rechercher un iPhone, Samsung, Pixel…</span>
           <em aria-hidden="true">→</em>
         </Link>
       </section>
@@ -127,13 +127,13 @@ export default async function HomePage() {
           )}
         </div>
         <div className="mhome-promo__copy">
-          <p className="eyebrow">Les essentiels</p>
+          <p className="eyebrow">La sélection</p>
           <h2>
-            Les détails qui <em>changent tout.</em>
+            Des flagships, <em>sans détour.</em>
           </h2>
-          <p>Une coque, un chargeur, un câble qui tient. Choisis avec la même exigence que le reste.</p>
-          <Link className="mhome-btn mhome-btn--light" href="/catalogue?category=accessoires">
-            Voir les accessoires <ArrowIcon />
+          <p>iPhone 17, Galaxy S25 Ultra, Pixel 10 Pro : les modèles les plus demandés, disponibles à Kinshasa.</p>
+          <Link className="mhome-btn mhome-btn--light" href="/catalogue?brand=apple">
+            Voir les iPhone <ArrowIcon />
           </Link>
         </div>
       </section>
@@ -141,8 +141,8 @@ export default async function HomePage() {
       <section className="mhome-section">
         <div className="mhome-section__head">
           <div>
-            <p className="eyebrow">À compléter</p>
-            <h2>Les essentiels.</h2>
+            <p className="eyebrow">À découvrir</p>
+            <h2>Les nouveautés.</h2>
           </div>
           <Link href="/catalogue">Tout voir →</Link>
         </div>
@@ -184,7 +184,7 @@ export default async function HomePage() {
       <section className="mhome-brands">
         <p>Les marques de la maison</p>
         <div>
-          {brands.slice(0, 8).map((brand) => (
+          {brands.slice(0, 12).map((brand) => (
             <span key={brand.id}>{brand.name}</span>
           ))}
         </div>

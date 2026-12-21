@@ -2,15 +2,18 @@
 
 ## Données importées
 
-Le seed importe les **188 produits** du site statique :
+Le catalogue officiel du 21 décembre 2026 remplace l'ancien catalogue de
+démonstration :
 
-- **144 smartphones**
-- **23 tablettes**
-- **8 produits audio**
-- **13 accessoires**
-- **16 marques**
-- **503 variantes**
-- **188 images WebP** servies par l'API
+- **155 smartphones** ;
+- **9 marques actives** (Samsung, Apple, Google, Huawei, Honor, Xiaomi, Oppo,
+  Lenovo, Vivo) ;
+- **155 variantes** et **155 images** (placeholder MF Business) ;
+- **189 anciens produits archivés**, conservés pour l'historique des commandes ;
+- une seule catégorie active : **Smartphones**.
+
+Le détail des prix de gros, des prix de vente et des choix de normalisation est
+dans [`catalog-2026-12.md`](catalog-2026-12.md).
 
 Les images sont dans :
 
@@ -21,7 +24,7 @@ apps/api/public/images/products/
 Elles sont exposées sur :
 
 ```text
-http://localhost:4000/images/products/<fichier>.webp
+http://localhost:4000/images/products/mf-placeholder.svg
 ```
 
 ## Endpoints publics
@@ -53,7 +56,7 @@ Exemples :
 ```text
 GET /api/v1/products?search=iPhone%2015
 GET /api/v1/products?category=smartphones&sort=price-asc&page=1
-GET /api/v1/products?brand=Samsung&inStock=true
+GET /api/v1/products?brand=samsung&inStock=true
 GET /api/v1/products?minPrice=100&maxPrice=300
 ```
 
@@ -63,30 +66,30 @@ GET /api/v1/products?minPrice=100&maxPrice=300
 {
   "data": [
     {
-      "id": "cm...",
-      "slug": "iphone-15",
-      "name": "iPhone 15",
-      "subtitle": "128 Go · Noir",
+      "id": "…",
+      "slug": "iphone-15-128-go",
+      "name": "iPhone 15 128 Go",
+      "subtitle": "Produit original",
       "series": "iPhone",
-      "brand": { "id": "cm...", "name": "Apple", "slug": "Apple" },
-      "category": { "id": "cm...", "name": "Smartphones", "slug": "smartphones" },
-      "price": 899,
+      "brand": { "id": "…", "name": "Apple", "slug": "apple" },
+      "category": { "id": "…", "name": "Smartphones", "slug": "smartphones" },
+      "price": 660,
       "compareAtPrice": null,
       "currency": "USD",
       "status": "ACTIVE",
-      "rating": 4.8,
-      "reviews": 148,
-      "stock": 24,
+      "rating": 0,
+      "reviews": 0,
+      "stock": 10,
       "inStock": true,
       "featured": false,
-      "image": "/images/products/iphone-15.webp",
-      "colors": ["Noir", "Bleu"],
+      "image": "/images/products/mf-placeholder.svg",
+      "colors": [],
       "variants": [
-        { "id": "cm...", "color": "Noir", "storage": "128 Go", "stockQuantity": 12 }
+        { "id": "…", "color": null, "storage": "128 Go", "stockQuantity": 10 }
       ]
     }
   ],
-  "meta": { "page": 1, "perPage": 24, "total": 188, "totalPages": 8 }
+  "meta": { "page": 1, "perPage": 24, "total": 155, "totalPages": 7 }
 }
 ```
 
@@ -127,25 +130,36 @@ Exemple de mouvement de stock :
 Le stock ne peut jamais devenir négatif. Chaque mouvement crée une ligne
 `InventoryMovement` avec l'administrateur auteur.
 
-## Seed
+## Import du catalogue officiel
 
 ```bash
-pnpm seed
+pnpm catalog:import
 ```
 
-Le seed est idempotent par `slug` de produit : il met à jour les produits existants
-et recrée leurs variantes, images, specs et caractéristiques.
+Le script :
+
+- archive les produits qui ne figurent pas dans le manifeste officiel ;
+- crée ou met à jour les 155 fiches ;
+- applique le prix de vente `prix de gros × 1,10` ;
+- crée la variante, l'image placeholder et les specs génériques si nécessaire ;
+- vérifie que les 155 fiches sont actives avant d'archiver l'ancien catalogue ;
+- est réexécutable sans doublon.
+
+Le manifeste source est
+`packages/database/prisma/seed-data/catalog-2026-12.json`.
+`pnpm seed` pointe désormais vers le même import ; le seed historique de
+188 produits est désactivé.
 
 ## Tests effectués
 
-- `GET /products` → 188 produits.
-- `GET /products?search=iPhone 15` → 3.
-- `GET /products?search=Fold` → 10.
-- `GET /products?search=Samsung` → 40.
-- `GET /products?category=accessoires` → 13.
-- `GET /products?brand=Apple` → 32.
-- `GET /products?minPrice=100&maxPrice=300` → 36.
-- Image produit → `200 image/webp`.
-- Fiche `iphone-duo-fold` → 6 specs, 5 features, 1 image, 2 variantes.
+- `GET /products` → 155 produits.
+- `GET /products?search=iPhone 15` → 8.
+- `GET /products?search=Fold` → 14.
+- `GET /products?category=smartphones` → 155.
+- `GET /products?brand=apple` → 47.
+- Image produit → `200 image/svg+xml`.
+- Fiche `samsung-galaxy-z-fold-7-256-go` → 3 specs, 3 features, 1 image,
+  1 variante active, prix 1 870,00 $.
 - Admin : création, liste, mise à jour, archivage.
-- Stock : +1 puis -1, stock restauré.
+- 9 commandes et 11 lignes de commande historiques toujours présentes après
+  archivage de l'ancien catalogue.

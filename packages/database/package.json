@@ -12,7 +12,8 @@
     "db:studio": "prisma studio",
     "typecheck": "tsc --noEmit",
     "build": "prisma generate && tsc -p tsconfig.json",
-    "seed": "node prisma/seed.cjs"
+    "seed": "node prisma/import-catalog-2026-12.cjs",
+    "catalog:import": "node prisma/import-catalog-2026-12.cjs"
   },
   "dependencies": {
     "@prisma/client": "6.16.0",

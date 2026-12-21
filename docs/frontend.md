@@ -9,13 +9,13 @@
 - Header sticky, navigation desktop, menu mobile, recherche, tiroir panier.
 - Footer complet avec logo blanc, coordonnées, newsletter et moyens de paiement.
 - Client API typé vers `https://mf-business-api.onrender.com`.
-- Page d’accueil : hero, catégories, 8 produits en vedette, accessoires, valeurs, avis, CTA.
+- Page d’accueil : hero, catégories, 8 produits en vedette, sélection, valeurs, avis, CTA.
 - Responsive 390 px / 1440 px, sans débordement horizontal.
 - Build de production Next.js validé.
 
 ### Lot 2 — Catalogue & fiches produit
 
-- `/catalogue` : 188 produits, recherche, filtres catégorie/marque/budget/stock, tri, pagination.
+- `/catalogue` : 155 produits, recherche, filtres catégorie/marque/budget/stock, tri, pagination.
 - `/catalogue?category=…`, `?brand=…`, `?search=…`, `?minPrice=…&maxPrice=…`, `?page=…`, `?sort=…`.
 - `/produit/[slug]` : galerie, marque, prix, note, variantes, quantité, commande WhatsApp, onglets description/caractéristiques/livraison, produits associés.
 - Cartes produits et catégories cliquables.
@@ -73,11 +73,11 @@
 
 - `next build` : succès.
 - `/` : 200.
-- `/catalogue` : 200, 188 produits.
-- `/catalogue?search=iPhone 15` : 3 résultats.
-- `/catalogue?category=accessoires` : 13.
+- `/catalogue` : 200, 155 produits.
+- `/catalogue?search=iPhone 15` : 8 résultats.
+- `/catalogue?category=accessoires` : 0 (catégorie vide masquée des filtres).
 - `/catalogue?page=2` : 24 produits.
-- `/produit/iphone-15` : 200.
+- `/produit/iphone-15-128-go` : 200.
 - Variantes : changement de coloris et quantité fonctionnel.
 - Ajout au panier : persistence après navigation et rechargement.
 - `/panier` : quantités, suppression, total.

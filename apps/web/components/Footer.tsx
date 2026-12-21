@@ -10,10 +10,10 @@ import { PwaInstall } from './PwaInstall';
 import { PushSubscribe } from './PushSubscribe';
 
 const SHOP_LINKS = [
-  ['Smartphones', '/catalogue?category=smartphones'],
-  ['Tablettes', '/catalogue?category=tablettes'],
-  ['Audio', '/catalogue?category=audio'],
-  ['Accessoires', '/catalogue?category=accessoires'],
+  ['Tous les smartphones', '/catalogue?category=smartphones'],
+  ['iPhone', '/catalogue?brand=apple'],
+  ['Samsung', '/catalogue?brand=samsung'],
+  ['Google Pixel', '/catalogue?brand=google'],
   ['Toute la sélection', '/catalogue'],
 ];
 

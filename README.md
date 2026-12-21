@@ -79,19 +79,22 @@ Voir [`docs/auth.md`](docs/auth.md) pour les flux complets.
 
 ### Catalogue
 
-Le catalogue est importé en base :
+Le catalogue officiel du 21 décembre 2026 est importé en base :
 
-- **188 produits**, **503 variantes**, **188 images WebP** ;
-- **16 marques**, **4 catégories** ;
+- **155 produits**, **155 variantes**, **155 images placeholder** ;
+- **9 marques actives**, **1 catégorie active : Smartphones** ;
+- **189 anciens produits archivés** pour préserver l'historique des commandes ;
+- prix affiché = prix de gros × 1,10 ;
 - API publique : `/api/v1/products`, `/api/v1/products/:slug`, `/api/v1/brands`,
   `/api/v1/categories` ;
 - API admin protégée : `/api/v1/admin/products`, stocks et archivage ;
-- images servies sur `/images/products/*.webp`.
+- images servies sur `/images/products/mf-placeholder.svg`.
 
-Voir [`docs/catalog.md`](docs/catalog.md) pour les paramètres et exemples.
+Voir [`docs/catalog-2026-12.md`](docs/catalog-2026-12.md) pour la liste officielle
+et [`docs/catalog.md`](docs/catalog.md) pour les paramètres et exemples.
 
 ```bash
-pnpm seed
+pnpm catalog:import
 ```
 
 ### Frontend
@@ -128,9 +131,10 @@ Le back-office séparé `apps/admin` est documenté dans
 | `pnpm db:deploy` | Applique les migrations en production |
 | `pnpm db:studio` | Ouvre Prisma Studio |
 | `pnpm admin:create` | Crée ou promeut un administrateur |
-| `pnpm seed` | Importe les 188 produits et images |
+| `pnpm catalog:import` | Importe le catalogue officiel 2026-12 (155 produits) |
 | `pnpm web:dev` | Lance la boutique Next.js |
 | `pnpm web:build` | Build Next.js de production |
+| `pnpm seed` | Alias du catalogue officiel (ancien seed de 188 produits désactivé) |
 
 ---
 

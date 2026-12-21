@@ -17,9 +17,9 @@ import { PublicRealtime } from '@/components/PublicRealtime';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'MF Business — Téléphones & accessoires à Kinshasa | Maison Forlife Business',
+  title: 'MF Business — Téléphones originaux à Kinshasa | Maison Forlife Business',
   description:
-    'iPhone, Samsung, Huawei, Xiaomi, iPad, Tecno : des appareils authentiques, garantis 12 mois et livrés à Kinshasa. Paiement à la livraison.',
+    'iPhone, Samsung Galaxy, Google Pixel, Huawei, Xiaomi, Honor et Oppo : des téléphones originaux, garantis 12 mois et livrés à Kinshasa. Paiement à la livraison.',
   applicationName: 'MF Business',
   manifest: '/manifest.webmanifest',
   appleWebApp: { capable: true, statusBarStyle: 'black-translucent', title: 'MF Business' },
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'MF Business — La tech, avec soin.',
     description:
-      'Téléphones et accessoires choisis avec soin. Livraison 24–48 h à Kinshasa, garantie 12 mois.',
+      'Téléphones originaux choisis avec soin. Livraison 24–48 h à Kinshasa, garantie 12 mois.',
     type: 'website',
     locale: 'fr_CD',
   },

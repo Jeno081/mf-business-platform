@@ -1,3 +1,12 @@
+/* DÉPRÉCIÉ — le catalogue officiel 2026-12 est importé via :
+ *   pnpm catalog:import   (ou pnpm seed, qui pointe vers le nouvel import).
+ * Ce fichier historique ne doit plus être exécuté : il réintroduirait
+ * l'ancien catalogue de 188 produits.
+ */
+throw new Error(
+  'Seed historique désactivé. Utilisez « pnpm catalog:import » pour importer le catalogue officiel 2026-12.',
+);
+
 /* Seed catalogue MF Business — 188 produits, variantes et images. */
 const fs = require('node:fs');
 const path = require('node:path');

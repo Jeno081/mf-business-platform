@@ -316,7 +316,10 @@ export function imageUrl(path: string | null): string | null {
 }
 
 export function formatPrice(value: number): string {
-  return `${new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 }).format(value)} $`;
+  return `${new Intl.NumberFormat('fr-FR', {
+    minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(value)} $`;
 }
 
 export function formatDate(value: string): string {

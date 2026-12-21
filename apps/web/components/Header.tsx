@@ -21,10 +21,9 @@ function formatAnnouncementDate(value: string): string {
 const NAV_LINKS = [
   { href: '/', label: 'Accueil' },
   { href: '/catalogue', label: 'Boutique' },
-  { href: '/catalogue?category=smartphones', label: 'Smartphones' },
-  { href: '/catalogue?category=tablettes', label: 'Tablettes' },
-  { href: '/catalogue?category=audio', label: 'Audio' },
-  { href: '/catalogue?category=accessoires', label: 'Accessoires' },
+  { href: '/catalogue?brand=apple', label: 'iPhone' },
+  { href: '/catalogue?brand=samsung', label: 'Samsung' },
+  { href: '/catalogue?brand=google', label: 'Google Pixel' },
   { href: '/contact', label: 'Contact' },
 ];
 

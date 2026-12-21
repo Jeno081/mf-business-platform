@@ -11,7 +11,7 @@ export interface CartItem {
   stock: number;
 }
 
-export const CART_KEY = 'mf-cart-v1';
+export const CART_KEY = 'mf-cart-v2';
 export const CART_EVENT = 'mf-cart-change';
 
 function isCartItem(value: unknown): value is CartItem {
@@ -29,6 +29,8 @@ function isCartItem(value: unknown): value is CartItem {
 export function readCart(): CartItem[] {
   if (typeof window === 'undefined') return [];
   try {
+    // Ancien panier (catalogue précédent) : les produits ne sont plus commandables.
+    window.localStorage.removeItem('mf-cart-v1');
     const raw = window.localStorage.getItem(CART_KEY);
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);

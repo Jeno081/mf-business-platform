@@ -168,7 +168,10 @@ export function imageUrl(path: string | null): string | null {
 }
 
 export function formatPrice(value: number): string {
-  return `${new Intl.NumberFormat('fr-FR').format(value)} $`;
+  return `${new Intl.NumberFormat('fr-FR', {
+    minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(value)} $`;
 }
 
 export async function getProducts(query: ProductQuery = {}): Promise<ProductsResponse> {
@@ -216,26 +219,20 @@ export async function getRelatedProducts(slug: string): Promise<Product[]> {
   return response.data;
 }
 
-async function getPromoProducts(): Promise<Product[]> {
-  const slugs = ['chargeur-anker-40w', 'powerbank-anker-10000', 'cable-usbc-100w'];
-  const results = await Promise.allSettled(slugs.map((slug) => getProduct(slug)));
-
-  return results
-    .filter((result): result is PromiseFulfilledResult<Product> => result.status === 'fulfilled')
-    .map((result) => result.value);
-}
-
 export async function getHomeData(): Promise<HomeData> {
-  const [featured, categories, brands, promoProducts] = await Promise.all([
+  const [featured, allCategories, allBrands] = await Promise.all([
     getFeaturedProducts(),
     getCategories(),
     getBrands(),
-    getPromoProducts(),
   ]);
+
+  const categories = allCategories.filter((category) => category.productCount > 0);
+  const brands = allBrands.filter((brand) => brand.productCount > 0);
+  const promoProducts = featured.slice(0, 3);
 
   let hero = featured[0];
   try {
-    hero = await getProduct('iphone-18-pro-max');
+    hero = await getProduct('iphone-17-pro-max-256-go');
   } catch {
     // On garde le premier produit en vedette si la fiche hero est indisponible.
   }

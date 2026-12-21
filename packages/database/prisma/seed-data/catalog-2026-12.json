@@ -1,0 +1,1565 @@
+{
+  "version": "2026-12-21",
+  "currency": "USD",
+  "formula": "prix affiché = prix de gros × 1,10",
+  "notes": [
+    "Une fiche par capacité.",
+    "Liste Google Pixel détaillée retenue; premier bloc générique ignoré.",
+    "Coquilles évidentes corrigées (255→256, MS22→S22, QqiPhone→iPhone, etc.).",
+    "Capacités non précisées conservées sans invention.",
+    "La mention vague sur les iPhone 18 n'a pas été importée faute de modèle/prix.",
+    "Stock initial de 10 par référence, à ajuster dans l'administration."
+  ],
+  "products": [
+    {
+      "name": "Samsung Galaxy Z Fold 2 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Z Fold",
+      "capacity": "256 Go",
+      "wholesale": 420,
+      "retail": 462.0,
+      "featured": false,
+      "slug": "samsung-galaxy-z-fold-2-256-go"
+    },
+    {
+      "name": "Samsung Galaxy Z Fold 3 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Z Fold",
+      "capacity": "256 Go",
+      "wholesale": 495,
+      "retail": 544.5,
+      "featured": false,
+      "slug": "samsung-galaxy-z-fold-3-256-go"
+    },
+    {
+      "name": "Samsung Galaxy Z Fold 3 512 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Z Fold",
+      "capacity": "512 Go",
+      "wholesale": 530,
+      "retail": 583.0,
+      "featured": false,
+      "slug": "samsung-galaxy-z-fold-3-512-go"
+    },
+    {
+      "name": "Samsung Galaxy Z Fold 4 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Z Fold",
+      "capacity": "256 Go",
+      "wholesale": 575,
+      "retail": 632.5,
+      "featured": false,
+      "slug": "samsung-galaxy-z-fold-4-256-go"
+    },
+    {
+      "name": "Samsung Galaxy Z Fold 4 512 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Z Fold",
+      "capacity": "512 Go",
+      "wholesale": 600,
+      "retail": 660.0,
+      "featured": false,
+      "slug": "samsung-galaxy-z-fold-4-512-go"
+    },
+    {
+      "name": "Samsung Galaxy Z Fold 5 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Z Fold",
+      "capacity": "256 Go",
+      "wholesale": 790,
+      "retail": 869.0,
+      "featured": false,
+      "slug": "samsung-galaxy-z-fold-5-256-go"
+    },
+    {
+      "name": "Samsung Galaxy Z Fold 5 512 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Z Fold",
+      "capacity": "512 Go",
+      "wholesale": 850,
+      "retail": 935.0,
+      "featured": false,
+      "slug": "samsung-galaxy-z-fold-5-512-go"
+    },
+    {
+      "name": "Samsung Galaxy Z Fold 6 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Z Fold",
+      "capacity": "256 Go",
+      "wholesale": 1100,
+      "retail": 1210.0,
+      "featured": false,
+      "slug": "samsung-galaxy-z-fold-6-256-go"
+    },
+    {
+      "name": "Samsung Galaxy Z Fold 6 512 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Z Fold",
+      "capacity": "512 Go",
+      "wholesale": 1180,
+      "retail": 1298.0,
+      "featured": false,
+      "slug": "samsung-galaxy-z-fold-6-512-go"
+    },
+    {
+      "name": "Samsung Galaxy Z Fold 7 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Z Fold",
+      "capacity": "256 Go",
+      "wholesale": 1700,
+      "retail": 1870.0,
+      "featured": true,
+      "slug": "samsung-galaxy-z-fold-7-256-go"
+    },
+    {
+      "name": "Samsung Galaxy Z Fold 7 512 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Z Fold",
+      "capacity": "512 Go",
+      "wholesale": 1780,
+      "retail": 1958.0,
+      "featured": false,
+      "slug": "samsung-galaxy-z-fold-7-512-go"
+    },
+    {
+      "name": "Samsung Galaxy Z Flip 3 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Z Flip",
+      "capacity": "128 Go",
+      "wholesale": 270,
+      "retail": 297.0,
+      "featured": false,
+      "slug": "samsung-galaxy-z-flip-3-128-go"
+    },
+    {
+      "name": "Samsung Galaxy Z Flip 3 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Z Flip",
+      "capacity": "256 Go",
+      "wholesale": 280,
+      "retail": 308.0,
+      "featured": false,
+      "slug": "samsung-galaxy-z-flip-3-256-go"
+    },
+    {
+      "name": "Samsung Galaxy Z Flip 4 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Z Flip",
+      "capacity": "128 Go",
+      "wholesale": 300,
+      "retail": 330.0,
+      "featured": false,
+      "slug": "samsung-galaxy-z-flip-4-128-go"
+    },
+    {
+      "name": "Samsung Galaxy Z Flip 4 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Z Flip",
+      "capacity": "256 Go",
+      "wholesale": 320,
+      "retail": 352.0,
+      "featured": false,
+      "slug": "samsung-galaxy-z-flip-4-256-go"
+    },
+    {
+      "name": "Samsung Galaxy Z Flip 5 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Z Flip",
+      "capacity": "256 Go",
+      "wholesale": 480,
+      "retail": 528.0,
+      "featured": false,
+      "slug": "samsung-galaxy-z-flip-5-256-go"
+    },
+    {
+      "name": "Samsung Galaxy Z Flip 5 512 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Z Flip",
+      "capacity": "512 Go",
+      "wholesale": 530,
+      "retail": 583.0,
+      "featured": false,
+      "slug": "samsung-galaxy-z-flip-5-512-go"
+    },
+    {
+      "name": "Samsung Galaxy Z Flip 6 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Z Flip",
+      "capacity": "256 Go",
+      "wholesale": 590,
+      "retail": 649.0,
+      "featured": false,
+      "slug": "samsung-galaxy-z-flip-6-256-go"
+    },
+    {
+      "name": "Samsung Galaxy Z Flip 6 512 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Z Flip",
+      "capacity": "512 Go",
+      "wholesale": 650,
+      "retail": 715.0,
+      "featured": false,
+      "slug": "samsung-galaxy-z-flip-6-512-go"
+    },
+    {
+      "name": "Samsung Galaxy Z Flip 7 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Z Flip",
+      "capacity": "256 Go",
+      "wholesale": 900,
+      "retail": 990.0,
+      "featured": true,
+      "slug": "samsung-galaxy-z-flip-7-256-go"
+    },
+    {
+      "name": "Samsung Galaxy Z Flip 7 512 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Z Flip",
+      "capacity": "512 Go",
+      "wholesale": 950,
+      "retail": 1045.0,
+      "featured": false,
+      "slug": "samsung-galaxy-z-flip-7-512-go"
+    },
+    {
+      "name": "Samsung Galaxy Note 8 64 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Note",
+      "capacity": "64 Go",
+      "wholesale": 170,
+      "retail": 187.0,
+      "featured": false,
+      "slug": "samsung-galaxy-note-8-64-go"
+    },
+    {
+      "name": "Samsung Galaxy Note 9 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Note",
+      "capacity": "128 Go",
+      "wholesale": 190,
+      "retail": 209.0,
+      "featured": false,
+      "slug": "samsung-galaxy-note-9-128-go"
+    },
+    {
+      "name": "Samsung Galaxy Note 10 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Note",
+      "capacity": "256 Go",
+      "wholesale": 240,
+      "retail": 264.0,
+      "featured": false,
+      "slug": "samsung-galaxy-note-10-256-go"
+    },
+    {
+      "name": "Samsung Galaxy Note 10+ 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Note",
+      "capacity": "256 Go",
+      "wholesale": 280,
+      "retail": 308.0,
+      "featured": false,
+      "slug": "samsung-galaxy-note-10-plus-256-go"
+    },
+    {
+      "name": "Samsung Galaxy Note 20 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Note",
+      "capacity": "128 Go",
+      "wholesale": 290,
+      "retail": 319.0,
+      "featured": false,
+      "slug": "samsung-galaxy-note-20-128-go"
+    },
+    {
+      "name": "Samsung Galaxy Note 20 Ultra 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Note",
+      "capacity": "128 Go",
+      "wholesale": 360,
+      "retail": 396.0,
+      "featured": false,
+      "slug": "samsung-galaxy-note-20-ultra-128-go"
+    },
+    {
+      "name": "Samsung Galaxy Note 20 Ultra 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy Note",
+      "capacity": "256 Go",
+      "wholesale": 380,
+      "retail": 418.0,
+      "featured": false,
+      "slug": "samsung-galaxy-note-20-ultra-256-go"
+    },
+    {
+      "name": "Samsung Galaxy S10 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy S",
+      "capacity": "128 Go",
+      "wholesale": 220,
+      "retail": 242.0,
+      "featured": false,
+      "slug": "samsung-galaxy-s10-128-go"
+    },
+    {
+      "name": "Samsung Galaxy S10+ 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy S",
+      "capacity": "128 Go",
+      "wholesale": 260,
+      "retail": 286.0,
+      "featured": false,
+      "slug": "samsung-galaxy-s10-plus-128-go"
+    },
+    {
+      "name": "Samsung Galaxy S20 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy S",
+      "capacity": "128 Go",
+      "wholesale": 240,
+      "retail": 264.0,
+      "featured": false,
+      "slug": "samsung-galaxy-s20-128-go"
+    },
+    {
+      "name": "Samsung Galaxy S20+ 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy S",
+      "capacity": "128 Go",
+      "wholesale": 270,
+      "retail": 297.0,
+      "featured": false,
+      "slug": "samsung-galaxy-s20-plus-128-go"
+    },
+    {
+      "name": "Samsung Galaxy S20 Ultra 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy S",
+      "capacity": "128 Go",
+      "wholesale": 295,
+      "retail": 324.5,
+      "featured": false,
+      "slug": "samsung-galaxy-s20-ultra-128-go"
+    },
+    {
+      "name": "Samsung Galaxy S21 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy S",
+      "capacity": "128 Go",
+      "wholesale": 270,
+      "retail": 297.0,
+      "featured": false,
+      "slug": "samsung-galaxy-s21-128-go"
+    },
+    {
+      "name": "Samsung Galaxy S21+ 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy S",
+      "capacity": "128 Go",
+      "wholesale": 290,
+      "retail": 319.0,
+      "featured": false,
+      "slug": "samsung-galaxy-s21-plus-128-go"
+    },
+    {
+      "name": "Samsung Galaxy S21+ 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy S",
+      "capacity": "256 Go",
+      "wholesale": 330,
+      "retail": 363.0,
+      "featured": false,
+      "slug": "samsung-galaxy-s21-plus-256-go"
+    },
+    {
+      "name": "Samsung Galaxy S21 Ultra 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy S",
+      "capacity": "128 Go",
+      "wholesale": 360,
+      "retail": 396.0,
+      "featured": false,
+      "slug": "samsung-galaxy-s21-ultra-128-go"
+    },
+    {
+      "name": "Samsung Galaxy S21 Ultra 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy S",
+      "capacity": "256 Go",
+      "wholesale": 380,
+      "retail": 418.0,
+      "featured": false,
+      "slug": "samsung-galaxy-s21-ultra-256-go"
+    },
+    {
+      "name": "Samsung Galaxy S22 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy S",
+      "capacity": "128 Go",
+      "wholesale": 360,
+      "retail": 396.0,
+      "featured": false,
+      "slug": "samsung-galaxy-s22-128-go"
+    },
+    {
+      "name": "Samsung Galaxy S22 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy S",
+      "capacity": "256 Go",
+      "wholesale": 380,
+      "retail": 418.0,
+      "featured": false,
+      "slug": "samsung-galaxy-s22-256-go"
+    },
+    {
+      "name": "Samsung Galaxy S22+ 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy S",
+      "capacity": "128 Go",
+      "wholesale": 400,
+      "retail": 440.0,
+      "featured": false,
+      "slug": "samsung-galaxy-s22-plus-128-go"
+    },
+    {
+      "name": "Samsung Galaxy S22 Ultra 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy S",
+      "capacity": "128 Go",
+      "wholesale": 490,
+      "retail": 539.0,
+      "featured": false,
+      "slug": "samsung-galaxy-s22-ultra-128-go"
+    },
+    {
+      "name": "Samsung Galaxy S22 Ultra 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy S",
+      "capacity": "256 Go",
+      "wholesale": 530,
+      "retail": 583.0,
+      "featured": false,
+      "slug": "samsung-galaxy-s22-ultra-256-go"
+    },
+    {
+      "name": "Samsung Galaxy S23 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy S",
+      "capacity": "128 Go",
+      "wholesale": 510,
+      "retail": 561.0,
+      "featured": false,
+      "slug": "samsung-galaxy-s23-128-go"
+    },
+    {
+      "name": "Samsung Galaxy S23+ 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy S",
+      "capacity": "128 Go",
+      "wholesale": 590,
+      "retail": 649.0,
+      "featured": false,
+      "slug": "samsung-galaxy-s23-plus-128-go"
+    },
+    {
+      "name": "Samsung Galaxy S23 Ultra 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy S",
+      "capacity": "256 Go",
+      "wholesale": 700,
+      "retail": 770.0,
+      "featured": false,
+      "slug": "samsung-galaxy-s23-ultra-256-go"
+    },
+    {
+      "name": "Samsung Galaxy S23 Ultra 512 Go",
+      "brand": "Samsung",
+      "series": "Galaxy S",
+      "capacity": "512 Go",
+      "wholesale": 750,
+      "retail": 825.0,
+      "featured": false,
+      "slug": "samsung-galaxy-s23-ultra-512-go"
+    },
+    {
+      "name": "Samsung Galaxy S24 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy S",
+      "capacity": "256 Go",
+      "wholesale": 770,
+      "retail": 847.0,
+      "featured": false,
+      "slug": "samsung-galaxy-s24-256-go"
+    },
+    {
+      "name": "Samsung Galaxy S24+ 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy S",
+      "capacity": "256 Go",
+      "wholesale": 800,
+      "retail": 880.0,
+      "featured": false,
+      "slug": "samsung-galaxy-s24-plus-256-go"
+    },
+    {
+      "name": "Samsung Galaxy S24 Ultra 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy S",
+      "capacity": "256 Go",
+      "wholesale": 900,
+      "retail": 990.0,
+      "featured": false,
+      "slug": "samsung-galaxy-s24-ultra-256-go"
+    },
+    {
+      "name": "Samsung Galaxy S24 Ultra 512 Go",
+      "brand": "Samsung",
+      "series": "Galaxy S",
+      "capacity": "512 Go",
+      "wholesale": 980,
+      "retail": 1078.0,
+      "featured": false,
+      "slug": "samsung-galaxy-s24-ultra-512-go"
+    },
+    {
+      "name": "Samsung Galaxy S25 Ultra 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy S",
+      "capacity": "256 Go",
+      "wholesale": 1100,
+      "retail": 1210.0,
+      "featured": true,
+      "slug": "samsung-galaxy-s25-ultra-256-go"
+    },
+    {
+      "name": "Samsung Galaxy S25 Ultra 512 Go",
+      "brand": "Samsung",
+      "series": "Galaxy S",
+      "capacity": "512 Go",
+      "wholesale": 1250,
+      "retail": 1375.0,
+      "featured": false,
+      "slug": "samsung-galaxy-s25-ultra-512-go"
+    },
+    {
+      "name": "Samsung Galaxy A06 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "128 Go",
+      "wholesale": 150,
+      "retail": 165.0,
+      "featured": false,
+      "slug": "samsung-galaxy-a06-128-go"
+    },
+    {
+      "name": "Samsung Galaxy A07 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "128 Go",
+      "wholesale": 180,
+      "retail": 198.0,
+      "featured": false,
+      "slug": "samsung-galaxy-a07-128-go"
+    },
+    {
+      "name": "Samsung Galaxy A13 64 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "64 Go",
+      "wholesale": 150,
+      "retail": 165.0,
+      "featured": false,
+      "slug": "samsung-galaxy-a13-64-go"
+    },
+    {
+      "name": "Samsung Galaxy A14 64 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "64 Go",
+      "wholesale": 160,
+      "retail": 176.0,
+      "featured": false,
+      "slug": "samsung-galaxy-a14-64-go"
+    },
+    {
+      "name": "Samsung Galaxy A15 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "128 Go",
+      "wholesale": 180,
+      "retail": 198.0,
+      "featured": false,
+      "slug": "samsung-galaxy-a15-128-go"
+    },
+    {
+      "name": "Samsung Galaxy A16 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "128 Go",
+      "wholesale": 180,
+      "retail": 198.0,
+      "featured": false,
+      "slug": "samsung-galaxy-a16-128-go"
+    },
+    {
+      "name": "Samsung Galaxy A17 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "128 Go",
+      "wholesale": 250,
+      "retail": 275.0,
+      "featured": false,
+      "slug": "samsung-galaxy-a17-128-go"
+    },
+    {
+      "name": "Samsung Galaxy A22 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "128 Go",
+      "wholesale": 185,
+      "retail": 203.5,
+      "featured": false,
+      "slug": "samsung-galaxy-a22-128-go"
+    },
+    {
+      "name": "Samsung Galaxy A23 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "128 Go",
+      "wholesale": 195,
+      "retail": 214.5,
+      "featured": false,
+      "slug": "samsung-galaxy-a23-128-go"
+    },
+    {
+      "name": "Samsung Galaxy A24 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "128 Go",
+      "wholesale": 200,
+      "retail": 220.0,
+      "featured": false,
+      "slug": "samsung-galaxy-a24-128-go"
+    },
+    {
+      "name": "Samsung Galaxy A25 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "128 Go",
+      "wholesale": 270,
+      "retail": 297.0,
+      "featured": false,
+      "slug": "samsung-galaxy-a25-128-go"
+    },
+    {
+      "name": "Samsung Galaxy A26 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "128 Go",
+      "wholesale": 320,
+      "retail": 352.0,
+      "featured": false,
+      "slug": "samsung-galaxy-a26-128-go"
+    },
+    {
+      "name": "Samsung Galaxy A32 64 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "64 Go",
+      "wholesale": 170,
+      "retail": 187.0,
+      "featured": false,
+      "slug": "samsung-galaxy-a32-64-go"
+    },
+    {
+      "name": "Samsung Galaxy A33 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "128 Go",
+      "wholesale": 260,
+      "retail": 286.0,
+      "featured": false,
+      "slug": "samsung-galaxy-a33-128-go"
+    },
+    {
+      "name": "Samsung Galaxy A34 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "128 Go",
+      "wholesale": 270,
+      "retail": 297.0,
+      "featured": false,
+      "slug": "samsung-galaxy-a34-128-go"
+    },
+    {
+      "name": "Samsung Galaxy A35 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "128 Go",
+      "wholesale": 350,
+      "retail": 385.0,
+      "featured": false,
+      "slug": "samsung-galaxy-a35-128-go"
+    },
+    {
+      "name": "Samsung Galaxy A36 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "128 Go",
+      "wholesale": 350,
+      "retail": 385.0,
+      "featured": false,
+      "slug": "samsung-galaxy-a36-128-go"
+    },
+    {
+      "name": "Samsung Galaxy A50 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "128 Go",
+      "wholesale": 170,
+      "retail": 187.0,
+      "featured": false,
+      "slug": "samsung-galaxy-a50-128-go"
+    },
+    {
+      "name": "Samsung Galaxy A51 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "128 Go",
+      "wholesale": 180,
+      "retail": 198.0,
+      "featured": false,
+      "slug": "samsung-galaxy-a51-128-go"
+    },
+    {
+      "name": "Samsung Galaxy A52 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "128 Go",
+      "wholesale": 250,
+      "retail": 275.0,
+      "featured": false,
+      "slug": "samsung-galaxy-a52-128-go"
+    },
+    {
+      "name": "Samsung Galaxy A53 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "128 Go",
+      "wholesale": 290,
+      "retail": 319.0,
+      "featured": false,
+      "slug": "samsung-galaxy-a53-128-go"
+    },
+    {
+      "name": "Samsung Galaxy A54 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "256 Go",
+      "wholesale": 450,
+      "retail": 495.0,
+      "featured": false,
+      "slug": "samsung-galaxy-a54-256-go"
+    },
+    {
+      "name": "Samsung Galaxy A55 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "256 Go",
+      "wholesale": 400,
+      "retail": 440.0,
+      "featured": false,
+      "slug": "samsung-galaxy-a55-256-go"
+    },
+    {
+      "name": "Samsung Galaxy A56 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "256 Go",
+      "wholesale": 450,
+      "retail": 495.0,
+      "featured": false,
+      "slug": "samsung-galaxy-a56-256-go"
+    },
+    {
+      "name": "Samsung Galaxy A70 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "128 Go",
+      "wholesale": 190,
+      "retail": 209.0,
+      "featured": false,
+      "slug": "samsung-galaxy-a70-128-go"
+    },
+    {
+      "name": "Samsung Galaxy A71 128 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "128 Go",
+      "wholesale": 230,
+      "retail": 253.0,
+      "featured": false,
+      "slug": "samsung-galaxy-a71-128-go"
+    },
+    {
+      "name": "Samsung Galaxy A72 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "256 Go",
+      "wholesale": 370,
+      "retail": 407.0,
+      "featured": false,
+      "slug": "samsung-galaxy-a72-256-go"
+    },
+    {
+      "name": "Samsung Galaxy A73 256 Go",
+      "brand": "Samsung",
+      "series": "Galaxy A",
+      "capacity": "256 Go",
+      "wholesale": 450,
+      "retail": 495.0,
+      "featured": false,
+      "slug": "samsung-galaxy-a73-256-go"
+    },
+    {
+      "name": "iPhone 11 64 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "64 Go",
+      "wholesale": 220,
+      "retail": 242.0,
+      "featured": false,
+      "slug": "iphone-11-64-go"
+    },
+    {
+      "name": "iPhone 11 128 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "128 Go",
+      "wholesale": 240,
+      "retail": 264.0,
+      "featured": false,
+      "slug": "iphone-11-128-go"
+    },
+    {
+      "name": "iPhone 11 Pro 64 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "64 Go",
+      "wholesale": 270,
+      "retail": 297.0,
+      "featured": false,
+      "slug": "iphone-11-pro-64-go"
+    },
+    {
+      "name": "iPhone 11 Pro 256 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "256 Go",
+      "wholesale": 295,
+      "retail": 324.5,
+      "featured": false,
+      "slug": "iphone-11-pro-256-go"
+    },
+    {
+      "name": "iPhone 11 Pro Max 64 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "64 Go",
+      "wholesale": 310,
+      "retail": 341.0,
+      "featured": false,
+      "slug": "iphone-11-pro-max-64-go"
+    },
+    {
+      "name": "iPhone 11 Pro Max 256 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "256 Go",
+      "wholesale": 360,
+      "retail": 396.0,
+      "featured": false,
+      "slug": "iphone-11-pro-max-256-go"
+    },
+    {
+      "name": "iPhone 12 64 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "64 Go",
+      "wholesale": 290,
+      "retail": 319.0,
+      "featured": false,
+      "slug": "iphone-12-64-go"
+    },
+    {
+      "name": "iPhone 12 (AC V.) 128 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "128 Go",
+      "wholesale": 310,
+      "retail": 341.0,
+      "featured": false,
+      "slug": "iphone-12-ac-v-128-go"
+    },
+    {
+      "name": "iPhone 12 Pro 128 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "128 Go",
+      "wholesale": 380,
+      "retail": 418.0,
+      "featured": false,
+      "slug": "iphone-12-pro-128-go"
+    },
+    {
+      "name": "iPhone 12 Pro 256 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "256 Go",
+      "wholesale": 400,
+      "retail": 440.0,
+      "featured": false,
+      "slug": "iphone-12-pro-256-go"
+    },
+    {
+      "name": "iPhone 12 Pro Max 128 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "128 Go",
+      "wholesale": 450,
+      "retail": 495.0,
+      "featured": false,
+      "slug": "iphone-12-pro-max-128-go"
+    },
+    {
+      "name": "iPhone 12 Pro Max 256 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "256 Go",
+      "wholesale": 470,
+      "retail": 517.0,
+      "featured": false,
+      "slug": "iphone-12-pro-max-256-go"
+    },
+    {
+      "name": "iPhone 13 128 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "128 Go",
+      "wholesale": 390,
+      "retail": 429.0,
+      "featured": false,
+      "slug": "iphone-13-128-go"
+    },
+    {
+      "name": "iPhone 13 256 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "256 Go",
+      "wholesale": 420,
+      "retail": 462.0,
+      "featured": false,
+      "slug": "iphone-13-256-go"
+    },
+    {
+      "name": "iPhone 13 Pro 128 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "128 Go",
+      "wholesale": 470,
+      "retail": 517.0,
+      "featured": false,
+      "slug": "iphone-13-pro-128-go"
+    },
+    {
+      "name": "iPhone 13 Pro 256 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "256 Go",
+      "wholesale": 490,
+      "retail": 539.0,
+      "featured": false,
+      "slug": "iphone-13-pro-256-go"
+    },
+    {
+      "name": "iPhone 13 Pro Max 128 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "128 Go",
+      "wholesale": 550,
+      "retail": 605.0,
+      "featured": false,
+      "slug": "iphone-13-pro-max-128-go"
+    },
+    {
+      "name": "iPhone 13 Pro Max 256 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "256 Go",
+      "wholesale": 570,
+      "retail": 627.0,
+      "featured": false,
+      "slug": "iphone-13-pro-max-256-go"
+    },
+    {
+      "name": "iPhone 14 128 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "128 Go",
+      "wholesale": 520,
+      "retail": 572.0,
+      "featured": false,
+      "slug": "iphone-14-128-go"
+    },
+    {
+      "name": "iPhone 14 256 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "256 Go",
+      "wholesale": 550,
+      "retail": 605.0,
+      "featured": false,
+      "slug": "iphone-14-256-go"
+    },
+    {
+      "name": "iPhone 14 Plus 128 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "128 Go",
+      "wholesale": 540,
+      "retail": 594.0,
+      "featured": false,
+      "slug": "iphone-14-plus-128-go"
+    },
+    {
+      "name": "iPhone 14 Plus 256 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "256 Go",
+      "wholesale": 570,
+      "retail": 627.0,
+      "featured": false,
+      "slug": "iphone-14-plus-256-go"
+    },
+    {
+      "name": "iPhone 14 Pro 128 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "128 Go",
+      "wholesale": 590,
+      "retail": 649.0,
+      "featured": false,
+      "slug": "iphone-14-pro-128-go"
+    },
+    {
+      "name": "iPhone 14 Pro 256 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "256 Go",
+      "wholesale": 610,
+      "retail": 671.0,
+      "featured": false,
+      "slug": "iphone-14-pro-256-go"
+    },
+    {
+      "name": "iPhone 14 Pro Max 128 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "128 Go",
+      "wholesale": 680,
+      "retail": 748.0,
+      "featured": false,
+      "slug": "iphone-14-pro-max-128-go"
+    },
+    {
+      "name": "iPhone 14 Pro Max 256 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "256 Go",
+      "wholesale": 700,
+      "retail": 770.0,
+      "featured": false,
+      "slug": "iphone-14-pro-max-256-go"
+    },
+    {
+      "name": "iPhone 15 128 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "128 Go",
+      "wholesale": 600,
+      "retail": 660.0,
+      "featured": false,
+      "slug": "iphone-15-128-go"
+    },
+    {
+      "name": "iPhone 15 256 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "256 Go",
+      "wholesale": 650,
+      "retail": 715.0,
+      "featured": false,
+      "slug": "iphone-15-256-go"
+    },
+    {
+      "name": "iPhone 15 Plus 128 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "128 Go",
+      "wholesale": 650,
+      "retail": 715.0,
+      "featured": false,
+      "slug": "iphone-15-plus-128-go"
+    },
+    {
+      "name": "iPhone 15 Plus 256 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "256 Go",
+      "wholesale": 700,
+      "retail": 770.0,
+      "featured": false,
+      "slug": "iphone-15-plus-256-go"
+    },
+    {
+      "name": "iPhone 15 Pro 128 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "128 Go",
+      "wholesale": 780,
+      "retail": 858.0,
+      "featured": false,
+      "slug": "iphone-15-pro-128-go"
+    },
+    {
+      "name": "iPhone 15 Pro 256 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "256 Go",
+      "wholesale": 800,
+      "retail": 880.0,
+      "featured": false,
+      "slug": "iphone-15-pro-256-go"
+    },
+    {
+      "name": "iPhone 15 Pro Max 256 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "256 Go",
+      "wholesale": 890,
+      "retail": 979.0,
+      "featured": false,
+      "slug": "iphone-15-pro-max-256-go"
+    },
+    {
+      "name": "iPhone 15 Pro Max 512 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "512 Go",
+      "wholesale": 930,
+      "retail": 1023.0,
+      "featured": false,
+      "slug": "iphone-15-pro-max-512-go"
+    },
+    {
+      "name": "iPhone 16 128 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "128 Go",
+      "wholesale": 800,
+      "retail": 880.0,
+      "featured": false,
+      "slug": "iphone-16-128-go"
+    },
+    {
+      "name": "iPhone 16 256 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "256 Go",
+      "wholesale": 840,
+      "retail": 924.0,
+      "featured": false,
+      "slug": "iphone-16-256-go"
+    },
+    {
+      "name": "iPhone 16 Plus 256 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "256 Go",
+      "wholesale": 940,
+      "retail": 1034.0,
+      "featured": false,
+      "slug": "iphone-16-plus-256-go"
+    },
+    {
+      "name": "iPhone 16 Pro 256 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "256 Go",
+      "wholesale": 1050,
+      "retail": 1155.0,
+      "featured": false,
+      "slug": "iphone-16-pro-256-go"
+    },
+    {
+      "name": "iPhone 16 Pro 512 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "512 Go",
+      "wholesale": 1100,
+      "retail": 1210.0,
+      "featured": false,
+      "slug": "iphone-16-pro-512-go"
+    },
+    {
+      "name": "iPhone 16 Pro Max 256 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "256 Go",
+      "wholesale": 1150,
+      "retail": 1265.0,
+      "featured": false,
+      "slug": "iphone-16-pro-max-256-go"
+    },
+    {
+      "name": "iPhone 16 Pro Max 512 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "512 Go",
+      "wholesale": 1200,
+      "retail": 1320.0,
+      "featured": false,
+      "slug": "iphone-16-pro-max-512-go"
+    },
+    {
+      "name": "iPhone 17 Air 256 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "256 Go",
+      "wholesale": 1450,
+      "retail": 1595.0,
+      "featured": true,
+      "slug": "iphone-17-air-256-go"
+    },
+    {
+      "name": "iPhone 17 Air 512 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "512 Go",
+      "wholesale": 1550,
+      "retail": 1705.0,
+      "featured": false,
+      "slug": "iphone-17-air-512-go"
+    },
+    {
+      "name": "iPhone 17 Pro 256 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "256 Go",
+      "wholesale": 1600,
+      "retail": 1760.0,
+      "featured": true,
+      "slug": "iphone-17-pro-256-go"
+    },
+    {
+      "name": "iPhone 17 Pro 512 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "512 Go",
+      "wholesale": 1650,
+      "retail": 1815.0,
+      "featured": false,
+      "slug": "iphone-17-pro-512-go"
+    },
+    {
+      "name": "iPhone 17 Pro Max 256 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "256 Go",
+      "wholesale": 1780,
+      "retail": 1958.0,
+      "featured": true,
+      "slug": "iphone-17-pro-max-256-go"
+    },
+    {
+      "name": "iPhone 17 Pro Max 512 Go",
+      "brand": "Apple",
+      "series": "iPhone",
+      "capacity": "512 Go",
+      "wholesale": 1850,
+      "retail": 2035.0,
+      "featured": false,
+      "slug": "iphone-17-pro-max-512-go"
+    },
+    {
+      "name": "Google Pixel 5a 128 Go",
+      "brand": "Google",
+      "series": "Pixel",
+      "capacity": "128 Go",
+      "wholesale": 220,
+      "retail": 242.0,
+      "featured": false,
+      "slug": "google-pixel-5a-128-go"
+    },
+    {
+      "name": "Google Pixel 5 128 Go",
+      "brand": "Google",
+      "series": "Pixel",
+      "capacity": "128 Go",
+      "wholesale": 230,
+      "retail": 253.0,
+      "featured": false,
+      "slug": "google-pixel-5-128-go"
+    },
+    {
+      "name": "Google Pixel 6 128 Go",
+      "brand": "Google",
+      "series": "Pixel",
+      "capacity": "128 Go",
+      "wholesale": 280,
+      "retail": 308.0,
+      "featured": false,
+      "slug": "google-pixel-6-128-go"
+    },
+    {
+      "name": "Google Pixel 6 256 Go",
+      "brand": "Google",
+      "series": "Pixel",
+      "capacity": "256 Go",
+      "wholesale": 300,
+      "retail": 330.0,
+      "featured": false,
+      "slug": "google-pixel-6-256-go"
+    },
+    {
+      "name": "Google Pixel 7 128 Go",
+      "brand": "Google",
+      "series": "Pixel",
+      "capacity": "128 Go",
+      "wholesale": 330,
+      "retail": 363.0,
+      "featured": false,
+      "slug": "google-pixel-7-128-go"
+    },
+    {
+      "name": "Google Pixel 7 256 Go",
+      "brand": "Google",
+      "series": "Pixel",
+      "capacity": "256 Go",
+      "wholesale": 350,
+      "retail": 385.0,
+      "featured": false,
+      "slug": "google-pixel-7-256-go"
+    },
+    {
+      "name": "Google Pixel 7 Pro 128 Go",
+      "brand": "Google",
+      "series": "Pixel",
+      "capacity": "128 Go",
+      "wholesale": 380,
+      "retail": 418.0,
+      "featured": false,
+      "slug": "google-pixel-7-pro-128-go"
+    },
+    {
+      "name": "Google Pixel 7 Pro 256 Go",
+      "brand": "Google",
+      "series": "Pixel",
+      "capacity": "256 Go",
+      "wholesale": 420,
+      "retail": 462.0,
+      "featured": false,
+      "slug": "google-pixel-7-pro-256-go"
+    },
+    {
+      "name": "Google Pixel Fold 128 Go",
+      "brand": "Google",
+      "series": "Pixel",
+      "capacity": "128 Go",
+      "wholesale": 600,
+      "retail": 660.0,
+      "featured": false,
+      "slug": "google-pixel-fold-128-go"
+    },
+    {
+      "name": "Google Pixel Fold 256 Go",
+      "brand": "Google",
+      "series": "Pixel",
+      "capacity": "256 Go",
+      "wholesale": 650,
+      "retail": 715.0,
+      "featured": false,
+      "slug": "google-pixel-fold-256-go"
+    },
+    {
+      "name": "Google Pixel 9 Pro XL 256 Go",
+      "brand": "Google",
+      "series": "Pixel",
+      "capacity": "256 Go",
+      "wholesale": 1180,
+      "retail": 1298.0,
+      "featured": true,
+      "slug": "google-pixel-9-pro-xl-256-go"
+    },
+    {
+      "name": "Google Pixel 9 Pro XL 512 Go",
+      "brand": "Google",
+      "series": "Pixel",
+      "capacity": "512 Go",
+      "wholesale": 1250,
+      "retail": 1375.0,
+      "featured": false,
+      "slug": "google-pixel-9-pro-xl-512-go"
+    },
+    {
+      "name": "Google Pixel 10 Pro",
+      "brand": "Google",
+      "series": "Pixel",
+      "capacity": null,
+      "wholesale": 1050,
+      "retail": 1155.0,
+      "featured": true,
+      "slug": "google-pixel-10-pro"
+    },
+    {
+      "name": "Google Pixel 10 Pro Fold",
+      "brand": "Google",
+      "series": "Pixel",
+      "capacity": null,
+      "wholesale": 1350,
+      "retail": 1485.0,
+      "featured": false,
+      "slug": "google-pixel-10-pro-fold"
+    },
+    {
+      "name": "Redmi 13C",
+      "brand": "Xiaomi",
+      "series": "Redmi",
+      "capacity": null,
+      "wholesale": 140,
+      "retail": 154.0,
+      "featured": false,
+      "slug": "redmi-13c"
+    },
+    {
+      "name": "Redmi 14C",
+      "brand": "Xiaomi",
+      "series": "Redmi",
+      "capacity": null,
+      "wholesale": 180,
+      "retail": 198.0,
+      "featured": false,
+      "slug": "redmi-14c"
+    },
+    {
+      "name": "Redmi 15C",
+      "brand": "Xiaomi",
+      "series": "Redmi",
+      "capacity": null,
+      "wholesale": 240,
+      "retail": 264.0,
+      "featured": false,
+      "slug": "redmi-15c"
+    },
+    {
+      "name": "Honor 50",
+      "brand": "Honor",
+      "series": "Honor",
+      "capacity": null,
+      "wholesale": 250,
+      "retail": 275.0,
+      "featured": false,
+      "slug": "honor-50"
+    },
+    {
+      "name": "Honor 70",
+      "brand": "Honor",
+      "series": "Honor",
+      "capacity": null,
+      "wholesale": 270,
+      "retail": 297.0,
+      "featured": false,
+      "slug": "honor-70"
+    },
+    {
+      "name": "Honor 90",
+      "brand": "Honor",
+      "series": "Honor",
+      "capacity": null,
+      "wholesale": 300,
+      "retail": 330.0,
+      "featured": false,
+      "slug": "honor-90"
+    },
+    {
+      "name": "Oppo 53s",
+      "brand": "Oppo",
+      "series": "Oppo",
+      "capacity": null,
+      "wholesale": 140,
+      "retail": 154.0,
+      "featured": false,
+      "slug": "oppo-53s"
+    },
+    {
+      "name": "Oppo 56",
+      "brand": "Oppo",
+      "series": "Oppo",
+      "capacity": null,
+      "wholesale": 150,
+      "retail": 165.0,
+      "featured": false,
+      "slug": "oppo-56"
+    },
+    {
+      "name": "Lenovo",
+      "brand": "Lenovo",
+      "series": "Lenovo",
+      "capacity": null,
+      "wholesale": 330,
+      "retail": 363.0,
+      "featured": false,
+      "slug": "lenovo"
+    },
+    {
+      "name": "Huawei Nova 25",
+      "brand": "Huawei",
+      "series": "Nova",
+      "capacity": null,
+      "wholesale": 110,
+      "retail": 121.0,
+      "featured": false,
+      "slug": "huawei-nova-25"
+    },
+    {
+      "name": "Huawei Y70",
+      "brand": "Huawei",
+      "series": "Y",
+      "capacity": null,
+      "wholesale": 150,
+      "retail": 165.0,
+      "featured": false,
+      "slug": "huawei-y70"
+    },
+    {
+      "name": "Huawei P40",
+      "brand": "Huawei",
+      "series": "P",
+      "capacity": null,
+      "wholesale": 190,
+      "retail": 209.0,
+      "featured": false,
+      "slug": "huawei-p40"
+    },
+    {
+      "name": "Vivo 15",
+      "brand": "Vivo",
+      "series": "Vivo",
+      "capacity": null,
+      "wholesale": 140,
+      "retail": 154.0,
+      "featured": false,
+      "slug": "vivo-15"
+    }
+  ]
+}

@@ -7,11 +7,11 @@
 Vérifications effectuées le 22 novembre 2026 :
 
 - `GET /health` → `200`, `"status": "ok"`, environnement `production`
-- `GET /api/v1/products?perPage=1` → `188` produits
-- `GET /api/v1/products/iphone-15` → fiche complète
-- `GET /api/v1/brands` → 16 marques
+- `GET /api/v1/products?perPage=1` → `155` produits actifs
+- `GET /api/v1/products/iphone-15-128-go` → fiche complète
+- `GET /api/v1/brands` → 18 marques (9 avec produits actifs)
 - `GET /api/v1/categories` → 4 catégories
-- `GET /images/products/iphone-15.webp` → `200 image/webp`
+- `GET /images/products/mf-placeholder.svg` → `200 image/svg+xml`
 - CORS `http://localhost:3000` → autorisé
 - `x-request-id` → présent
 
@@ -76,15 +76,15 @@ Remplacer `<service>` par le nom Render :
 https://<service>.onrender.com/health
 https://<service>.onrender.com/api/v1/products?perPage=1
 https://<service>.onrender.com/api/v1/products/iphone-15
-https://<service>.onrender.com/images/products/iphone-15.webp
+https://<service>.onrender.com/images/products/mf-placeholder.svg
 ```
 
 Réponses attendues :
 
 - `/health` → `200` avec `"status": "ok"`
-- `/api/v1/products?perPage=1` → `"total": 188`
+- `/api/v1/products?perPage=1` → `"total": 155`
 - fiche produit → JSON complet
-- image → `200 image/webp`
+- image → `200 image/svg+xml`
 
 ## Erreurs fréquentes
 

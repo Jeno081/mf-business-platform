@@ -13,7 +13,7 @@ import {
 export const metadata: Metadata = {
   title: 'Catalogue — MF Business',
   description:
-    'Tous les smartphones, tablettes, produits audio et accessoires MF Business. Recherche, filtres et prix en USD.',
+    'Tous les smartphones officiels MF Business : iPhone, Samsung Galaxy, Google Pixel, Huawei, Xiaomi et autres. Recherche, filtres et prix en USD.',
 };
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -27,11 +27,11 @@ const SORT_OPTIONS = [
 ] as const;
 
 const PRICE_RANGES = [
-  { label: 'Moins de 100 $', min: undefined, max: 100 },
-  { label: '100 – 300 $', min: 100, max: 300 },
+  { label: 'Moins de 300 $', min: undefined, max: 300 },
   { label: '300 – 600 $', min: 300, max: 600 },
   { label: '600 – 1 000 $', min: 600, max: 1000 },
-  { label: 'Plus de 1 000 $', min: 1000, max: undefined },
+  { label: '1 000 – 1 500 $', min: 1000, max: 1500 },
+  { label: 'Plus de 1 500 $', min: 1500, max: undefined },
 ];
 
 function first(value: string | string[] | undefined): string | undefined {
@@ -65,7 +65,7 @@ export default async function CataloguePage({ searchParams }: { searchParams: Se
   const search = first(params.search)?.trim() || undefined;
   const category = first(params.category) || undefined;
   const brand = first(params.brand) || undefined;
-  const sort = (first(params.sort) as ProductQuery['sort']) || 'rating';
+  const sort = (first(params.sort) as ProductQuery['sort']) || 'newest';
   const minPrice = cleanNumber(first(params.minPrice));
   const maxPrice = cleanNumber(first(params.maxPrice));
   const inStock = first(params.inStock) === 'true';
@@ -82,11 +82,14 @@ export default async function CataloguePage({ searchParams }: { searchParams: Se
     inStock,
   };
 
-  const [products, categories, brands] = await Promise.all([
+  const [products, allCategories, allBrands] = await Promise.all([
     getProducts(query),
     getCategories(),
     getBrands(),
   ]);
+
+  const categories = allCategories.filter((category) => category.productCount > 0);
+  const brands = allBrands.filter((brand) => brand.productCount > 0);
 
   const current = {
     search,
@@ -255,7 +258,7 @@ export default async function CataloguePage({ searchParams }: { searchParams: Se
                 type="search"
                 name="search"
                 defaultValue={search}
-                placeholder="iPhone, Samsung, écouteurs…"
+                placeholder="iPhone, Samsung, Pixel…"
               />
               <button className="btn btn--dark btn--sm" type="submit">
                 Rechercher
