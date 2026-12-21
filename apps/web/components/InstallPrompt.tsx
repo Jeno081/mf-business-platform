@@ -45,24 +45,31 @@ export function InstallPrompt() {
 
     const storedSnooze = Number(window.localStorage.getItem(SNOOZE_KEY) ?? 0);
     if (storedSnooze > Date.now()) return;
-    if (window.localStorage.getItem(INSTALLED_KEY) === '1') return;
     const path = window.location.pathname;
     if (path.startsWith('/checkout') || path.startsWith('/panier')) return;
+    const previouslyInstalled = window.localStorage.getItem(INSTALLED_KEY) === '1';
 
     let current = window.__mfInstallPrompt ?? null;
     const sync = (event: BeforeInstallPromptEvent | null) => {
       current = event;
       setDeferred(event);
       setMode(installMode(event));
-      if (event) setShowHelp(false);
+      if (event) {
+        // Chrome n'émet beforeinstallprompt que si l'application n'est pas installée.
+        // On ignore donc une éventuelle ancienne clé d'un précédent essai.
+        window.localStorage.removeItem(INSTALLED_KEY);
+        setShowHelp(false);
+      }
     };
     sync(current);
+    if (current) setOpen(true);
 
     const onPrompt = (event: Event) => {
       event.preventDefault();
       const promptEvent = event as BeforeInstallPromptEvent;
       window.__mfInstallPrompt = promptEvent;
       sync(promptEvent);
+      if (Number(window.localStorage.getItem(SNOOZE_KEY) ?? 0) <= Date.now()) setOpen(true);
     };
     const onAvailable = () => {
       if (window.__mfInstallPrompt) sync(window.__mfInstallPrompt);
@@ -80,7 +87,7 @@ export function InstallPrompt() {
     window.addEventListener('mf-install-available', onAvailable);
 
     const timer = window.setTimeout(() => {
-      if (standaloneMode()) return;
+      if (standaloneMode() || previouslyInstalled) return;
       setOpen(true);
     }, 900);
 

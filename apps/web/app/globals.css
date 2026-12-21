@@ -7637,3 +7637,22 @@ body.mobile-plus-open { overflow: hidden; }
 }
 
 
+/* Installation PWA â€” fallback Android/iOS */
+.pwa-install-wrap {
+  display: grid;
+  gap: 5px;
+  justify-items: start;
+  margin-top: 12px;
+}
+
+.pwa-install-wrap .pwa-install {
+  margin-top: 0;
+}
+
+.pwa-install__help {
+  max-width: 310px;
+  color: rgba(243, 239, 230, 0.55);
+  font-size: 0.55rem;
+  line-height: 1.55;
+}
+
